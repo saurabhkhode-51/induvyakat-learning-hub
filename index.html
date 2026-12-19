@@ -321,6 +321,179 @@ footer .follow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margi
 footer .follow a{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 18px;display:inline-flex;align-items:center;gap:7px;min-height:44px;overflow-wrap:anywhere;text-align:center}
 footer .follow a svg{width:16px;height:16px;flex:none}
 
+/* ---------- LEARN MODE : GAME STYLE (black akshar + colorful animated notes) ---------- */
+@keyframes gamePop{0%{opacity:0;transform:translateY(18px) scale(.97)}60%{opacity:1;transform:translateY(-3px) scale(1.005)}100%{opacity:1;transform:none}}
+@keyframes badgeShine{0%{transform:translateX(-130%) skewX(-18deg)}55%,100%{transform:translateX(240%) skewX(-18deg)}}
+@keyframes xpStripes{from{background-position:0 0,0 0}to{background-position:34px 0,0 0}}
+@keyframes borderFlow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes correctPulse{0%{box-shadow:0 0 0 0 rgba(23,196,90,.55),0 10px 26px rgba(23,138,76,.35)}100%{box-shadow:0 0 0 16px rgba(23,196,90,0),0 10px 26px rgba(23,138,76,.35)}}
+@keyframes wrongShake{0%,100%{transform:translateX(0)}18%{transform:translateX(-9px)}38%{transform:translateX(8px)}58%{transform:translateX(-6px)}78%{transform:translateX(5px)}}
+@keyframes tickPop{0%{opacity:0;transform:scale(.2) rotate(-30deg)}60%{opacity:1;transform:scale(1.35) rotate(6deg)}100%{opacity:1;transform:scale(1)}}
+@keyframes scoreFloat{0%{opacity:0;transform:translateY(6px) scale(.6)}25%{opacity:1;transform:translateY(-8px) scale(1.25)}100%{opacity:0;transform:translateY(-46px) scale(1.05)}}
+@keyframes ringGlow{0%,100%{box-shadow:0 0 0 0 rgba(255,183,0,.45)}50%{box-shadow:0 0 0 14px rgba(255,183,0,0)}}
+@keyframes tileIn{from{opacity:0;transform:translateY(12px) scale(.94)}to{opacity:1;transform:none}}
+
+/* Akshar kale — strong black text everywhere in lessons */
+.learn{color:#0a0a0a;background:linear-gradient(180deg,#eafbee,#fff8e6 70%,#eafbee)}
+.learn-head h4{color:#000;font-size:1.35rem}
+.learn-head h4 span{color:#0d7a35}
+.learn-sub{color:#111;font-weight:600;font-size:.98rem}
+.learn-sub b{color:#000}
+.lesson-box{color:#0a0a0a;border:3px solid transparent;border-radius:20px;padding:22px;
+  background:linear-gradient(#ffffff,#ffffff) padding-box,linear-gradient(135deg,#17c45a,#ffb700,#ff7a1a,#0ea5e9,#17c45a) border-box;
+  background-size:auto,260% 260%;animation:gamePop .5s cubic-bezier(.22,1.2,.36,1) both,borderFlow 7s ease infinite;
+  box-shadow:0 16px 38px rgba(13,122,53,.20),0 4px 14px rgba(255,140,0,.16)}
+.lesson-box h5{color:#000;font-size:1.42rem}
+.lesson-body{color:#111;font-size:1.06rem;font-weight:550}
+.lesson-body b{color:#000}
+.q-label{display:inline-block;color:#fff;background:linear-gradient(90deg,#ff7a1a,#ff3d2e);padding:5px 14px;border-radius:999px;font-size:.82rem;box-shadow:0 4px 12px rgba(255,90,20,.4)}
+.question{color:#000;font-size:1.18rem;font-weight:800}
+.write-label{color:#000;font-size:1.02rem}
+.write-prompt{color:#111;font-weight:700}
+.write-area{color:#000;border:2.5px solid #ffb700;background:#fffdf4;font-weight:600}
+.write-area:focus{border-color:#17a34a;box-shadow:0 0 0 4px rgba(23,196,90,.25)}
+.btn-save{background:linear-gradient(135deg,#ffb700,#ff7a1a);color:#1a1000;box-shadow:0 5px 0 #b45309,0 10px 20px rgba(255,140,0,.35)}
+.btn-save:hover{background:linear-gradient(135deg,#ffc61a,#ff8a2a)}
+.write-saved{color:#0d7a35}
+
+/* Notes header badge — animated shine */
+.lesson-tag{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:6px;color:#fff;
+  background:linear-gradient(90deg,#0d7a35,#17c45a 55%,#0ea5e9);padding:7px 16px;border-radius:999px;
+  font-size:.82rem;letter-spacing:.1em;box-shadow:0 6px 16px rgba(13,122,53,.4);margin-bottom:14px}
+.lesson-tag::after{content:"";position:absolute;top:0;bottom:0;width:38%;left:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);animation:badgeShine 2.6s ease-in-out infinite}
+
+/* XP progress bar */
+.progress{height:20px;background:#10261a;border:2px solid #0d7a35;box-shadow:inset 0 2px 6px rgba(0,0,0,.55),0 4px 12px rgba(13,122,53,.3)}
+.progress-bar{background:repeating-linear-gradient(45deg,rgba(255,255,255,.28) 0 12px,transparent 12px 24px),linear-gradient(90deg,#17c45a,#a3e635,#ffb700);
+  background-size:34px 100%,100% 100%;animation:xpStripes .8s linear infinite;transition:width .6s cubic-bezier(.22,1,.36,1)}
+.progress-label{display:inline-block;color:#000;background:linear-gradient(90deg,#ffe259,#ffb700);font-weight:800;font-size:.9rem;
+  padding:5px 14px;border-radius:999px;box-shadow:0 4px 12px rgba(255,183,0,.45);margin-bottom:16px}
+
+/* Notes page — colorful game cards */
+.nv{border:3px solid transparent;border-radius:18px;padding:18px;
+  background:linear-gradient(180deg,#ffffff,#fffdf2) padding-box,linear-gradient(135deg,#ffb700,#ff7a1a,#17c45a,#0ea5e9,#ffb700) border-box;
+  background-size:auto,280% 280%;animation:borderFlow 6s ease infinite;box-shadow:0 12px 30px rgba(255,140,0,.20),0 6px 18px rgba(14,165,233,.14)}
+.nv-cap{color:#111;font-weight:600;font-size:.97rem}
+.nv-cap b{color:#000}
+.nv-panel{background:#fff;border:2.5px solid #ffd75e;border-radius:14px;box-shadow:0 6px 16px rgba(255,183,0,.22);color:#111}
+.nv-panel p{color:#111}
+.nv-panel-t{color:#000;font-size:.95rem}
+.nv-trow{color:#111;border-bottom:1.5px dashed #ffd75e}
+.nv-trow b{color:#0d7a35}
+.nv-qbig{color:#000}
+.nv-big{color:#000}
+.nv-panel.night{color:#fff}
+.nv-panel.night p{color:#e8f6ff}
+.nv-panel.night .nv-big{color:#ffd75e}
+.nv-bubble{color:#083d1e;border:2.5px dashed #17a34a;background:#e9fbee;font-size:1.02rem}
+.nv-bubble small{color:#222}
+.nv-page{border:2px solid #a3e635}
+.nv-page-title{color:#000}
+.nv-line{color:#111}
+.nv-line b{color:#000}
+.nv-tile,.nv-src-card,.nv-stage{border:2.5px solid #17c45a;border-radius:14px;color:#000;font-weight:800;
+  box-shadow:0 6px 16px rgba(23,196,90,.20);animation:tileIn .45s ease both;transition:transform .18s ease,box-shadow .18s ease}
+.nv-tile:hover,.nv-src-card:hover,.nv-stage:hover{transform:translateY(-4px) scale(1.03);box-shadow:0 12px 24px rgba(23,196,90,.35)}
+.nv-tiles .nv-tile:nth-child(2),.nv-src .nv-src-card:nth-child(2),.nv-stages .nv-stage:nth-child(2){border-color:#ff7a1a;box-shadow:0 6px 16px rgba(255,122,26,.25);animation-delay:.07s}
+.nv-tiles .nv-tile:nth-child(3),.nv-src .nv-src-card:nth-child(3),.nv-stages .nv-stage:nth-child(3){border-color:#0ea5e9;box-shadow:0 6px 16px rgba(14,165,233,.25);animation-delay:.14s}
+.nv-tiles .nv-tile:nth-child(4),.nv-stages .nv-stage:nth-child(4){border-color:#ffb700;box-shadow:0 6px 16px rgba(255,183,0,.3);animation-delay:.21s}
+.nv-tiles .nv-tile:nth-child(5){border-color:#ff3d2e;box-shadow:0 6px 16px rgba(255,61,46,.22);animation-delay:.28s}
+.nv-ic{color:#ff7a1a;font-size:1.3rem}
+.nv-tiles .nv-tile:nth-child(2) .nv-ic{color:#0ea5e9}
+.nv-tiles .nv-tile:nth-child(3) .nv-ic{color:#0d7a35}
+.nv-src-card svg{color:#0d7a35;width:32px;height:32px}
+.nv-src-card:nth-child(2) svg{color:#ff3d2e}
+.nv-src-card:nth-child(3) svg{color:#0ea5e9}
+.nv-src-card b{color:#000;font-size:1rem}
+.nv-src-card small{color:#222;font-weight:700}
+.nv-src-card .nv-sym{color:#ff7a1a;font-size:1.8rem}
+.nv-src-card:nth-child(2) .nv-sym{color:#0ea5e9}
+.nv-src-card:nth-child(3) .nv-sym{color:#0d7a35}
+.nv-stage b{color:#000}
+.nv-stage small{color:#222}
+.nv-raw span{background:#fff7d6;border:2px solid #ffb700;color:#000;box-shadow:0 3px 8px rgba(255,183,0,.3)}
+.nv-funnel-shape{background:linear-gradient(180deg,#ffb700,#ff7a1a 55%,#17a34a)}
+.nv-bars i{background:linear-gradient(180deg,#38bdf8,#0284c7)}
+.nv-out b{color:#000}
+.nv-bar.gold{background:linear-gradient(90deg,#ff7a1a,#ffb700)}
+.nv-bar.blue{background:linear-gradient(90deg,#0284c7,#38bdf8)}
+.nv-bar-label{color:#111;font-weight:700}
+.nv-shield p{color:#111}
+.nv-shield b{color:#000}
+.nv-shield svg{color:#0d7a35}
+.nv-dash{border:2.5px solid #ffd75e;box-shadow:0 10px 26px rgba(13,83,45,.4)}
+.nv-arrow{color:#ff7a1a;font-size:1.2rem}
+.nv-good-decision{color:#063d1e;border:2.5px solid #17c45a}
+.nv-decision{border:2.5px solid #ff3d2e;color:#8c1005}
+
+/* Answer options — big game cards */
+.options{gap:13px}
+.opt{position:relative;overflow:visible;background:linear-gradient(180deg,#ffffff,#f4fff7);border:3px solid #bfe3cc;border-radius:16px;
+  padding:16px 18px;font-size:1.08rem;font-weight:800;color:#000;min-height:64px;
+  box-shadow:0 5px 0 #bfe3cc,0 10px 20px rgba(13,122,53,.12);transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+.opt .letter{width:42px;height:42px;border-radius:50%;color:#fff;font-size:1.08rem;font-family:"Sora",sans-serif;
+  background:radial-gradient(circle at 32% 28%,#ffb27a,#ff7a1a 65%);box-shadow:0 4px 10px rgba(255,122,26,.5),inset 0 -3px 0 rgba(0,0,0,.18)}
+.opt:nth-child(2) .letter{background:radial-gradient(circle at 32% 28%,#7dd3fc,#0284c7 65%);box-shadow:0 4px 10px rgba(14,165,233,.5),inset 0 -3px 0 rgba(0,0,0,.18)}
+.opt:nth-child(3) .letter{background:radial-gradient(circle at 32% 28%,#6ee7a0,#0d9a45 65%);box-shadow:0 4px 10px rgba(23,196,90,.5),inset 0 -3px 0 rgba(0,0,0,.18)}
+.opt:nth-child(4) .letter{background:radial-gradient(circle at 32% 28%,#fda4a4,#e5322d 65%);box-shadow:0 4px 10px rgba(229,50,45,.5),inset 0 -3px 0 rgba(0,0,0,.18)}
+.opt:hover:not(:disabled){transform:translateY(-4px) scale(1.012);border-color:#ffb700;box-shadow:0 9px 0 #ffd75e,0 16px 30px rgba(255,183,0,.35)}
+.opt:active:not(:disabled){transform:translateY(2px) scale(.985);box-shadow:0 2px 0 #ffd75e}
+.opt.correct{border-color:#17c45a;background:linear-gradient(180deg,#eafff1,#c9f7d8);color:#000;animation:correctPulse .9s ease-out 2}
+.opt.correct .letter{background:radial-gradient(circle at 32% 28%,#6ee7a0,#0d9a45 65%);color:#fff}
+.opt.correct::after{content:"\2713";margin-left:auto;flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
+  background:#17c45a;color:#fff;font-size:1.35rem;font-weight:900;box-shadow:0 5px 14px rgba(23,196,90,.55);animation:tickPop .5s cubic-bezier(.22,1.4,.36,1) both}
+.opt.wrong{border-color:#ff3d2e;background:linear-gradient(180deg,#fff1f0,#ffd9d4);color:#000;animation:wrongShake .5s ease}
+.opt.wrong .letter{background:radial-gradient(circle at 32% 28%,#fda4a4,#e5322d 65%);color:#fff}
+.opt.wrong::after{content:"\2715";margin-left:auto;flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
+  background:#e5322d;color:#fff;font-size:1.2rem;font-weight:900;box-shadow:0 5px 14px rgba(229,50,45,.5);animation:tickPop .45s ease both}
+.opt:disabled{opacity:1}
+.score-pop{position:absolute;right:16px;top:-6px;z-index:2;font-family:"Sora",sans-serif;font-weight:900;font-size:1.7rem;color:#0d9a45;
+  text-shadow:0 2px 0 #fff,0 4px 12px rgba(23,196,90,.55);pointer-events:none;animation:scoreFloat 1.15s ease-out both}
+
+/* Feedback + Next button */
+.feedback{color:#000;font-size:1.05rem;border-radius:14px;padding:15px 17px}
+.feedback.ok{background:linear-gradient(90deg,#d9fbe5,#fff3c4);border:2.5px solid #17c45a;color:#063d1e}
+.feedback.no{background:linear-gradient(90deg,#ffe3df,#fff3c4);border:2.5px solid #ff3d2e;color:#5c0d04}
+.feedback small{color:#111;font-weight:650}
+.btn-next{background:linear-gradient(135deg,#17c45a,#0d7a35 60%,#ffb700 135%);color:#fff;font-size:1.12rem;padding:16px 22px;border-radius:16px;
+  box-shadow:0 6px 0 #083d1e,0 14px 28px rgba(13,122,53,.4);letter-spacing:.01em}
+.btn-next:hover{background:linear-gradient(135deg,#22d366,#0d9a45 60%,#ffb700 135%);transform:translateY(-2px)}
+.btn-next:active{transform:translateY(3px);box-shadow:0 2px 0 #083d1e}
+
+/* Inline-styled note text bhi pura kala */
+.learn .nv-panel p{color:#111 !important}
+.learn .nv-panel p b{color:#000 !important}
+.learn .nv-panel.night p{color:#e8f6ff !important}
+.learn .nv-trow span{color:#111 !important}
+
+/* ---------- LEARN MODE : FULL-SCREEN PAGE ---------- */
+#learnPage{position:fixed;inset:0;z-index:999;overflow-y:auto;-webkit-overflow-scrolling:touch;display:none;
+  background:linear-gradient(180deg,#dff7e6,#fff8e6 55%,#dff7e6)}
+#learnPage.open{display:block;animation:gamePop .35s ease both}
+.learn-page-bar{position:sticky;top:0;z-index:5;background:rgba(8,61,30,.96);backdrop-filter:blur(6px);
+  box-shadow:0 6px 20px rgba(8,61,30,.35);padding:10px 14px calc(10px + env(safe-area-inset-top,0px))}
+.learn-page-bar-in{max-width:920px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.btn-back{display:inline-flex;align-items:center;gap:9px;min-height:50px;padding:11px 22px;border:none;cursor:pointer;
+  font-family:inherit;font-weight:900;font-size:1.05rem;color:#1a1000;border-radius:999px;
+  background:linear-gradient(135deg,#ffe259,#ffb700 55%,#ff7a1a);box-shadow:0 5px 0 #b45309,0 10px 22px rgba(255,140,0,.45);
+  transition:transform .15s ease}
+.btn-back:hover{transform:translateY(-2px)}
+.btn-back:active{transform:translateY(3px);box-shadow:0 2px 0 #b45309}
+.btn-back svg{width:20px;height:20px;flex:none}
+.learn-page-title{color:#fff;font-family:"Sora",sans-serif;font-weight:800;font-size:1rem;line-height:1.25}
+.learn-page-title small{display:block;color:#ffe259;font-family:"Manrope",sans-serif;font-weight:700;font-size:.8rem}
+#learnPageBody{max-width:920px;margin:0 auto;padding:18px 14px calc(56px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#learnPageBody .learn{display:block;border-top:none;border-radius:22px;box-shadow:0 18px 44px rgba(8,61,30,.22)}
+body.learn-locked{overflow:hidden}
+
+/* Result */
+.result h5{color:#000;font-size:1.45rem}
+.result p{color:#111;font-weight:600}
+.result p b{color:#000}
+.result .score-ring{border:6px solid #ffb700;color:#000;background:radial-gradient(circle,#fff8d6,#ffe259);animation:ringGlow 1.6s ease-in-out infinite}
+.result .best-line{color:#0d7a35}
+
 @media (max-width:640px){
   .topbar-in{padding:10px 14px;gap:6px 10px}
   .topbar-brand{width:100%;min-height:36px}
@@ -350,15 +523,21 @@ footer .follow a svg{width:16px;height:16px;flex:none}
   .vimg{margin:14px 18px 0}
   .vactions{padding:16px 18px 6px}
   .card-rec{padding:8px 18px 18px}
-  .learn{padding:18px}
+  .learn{padding:16px 14px}
+  .lesson-box{padding:17px 15px}
+  .opt{padding:14px 14px;font-size:1.02rem;min-height:60px}
+  .opt .letter{width:38px;height:38px}
+  .opt.correct::after,.opt.wrong::after{width:34px;height:34px}
+  .nv{padding:14px}
   .nv-split{grid-template-columns:1fr}
   .nv-exif{grid-template-columns:1fr}
   .nv-photo{min-height:120px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .progress-bar,.btn,.pl-panel,.pl-panel-pad .playlist,.plnav-btn,.plnav-btn .plnav-chev,.vcard{transition:none}
+  .progress-bar,.btn,.pl-panel,.pl-panel-pad .playlist,.plnav-btn,.plnav-btn .plnav-chev,.vcard,.opt,.nv-tile,.nv-src-card,.nv-stage{transition:none}
   .pl-panel-pad .playlist{opacity:1;transform:none}
+  .lesson-box,.nv,.lesson-tag::after,.progress-bar,.opt.correct,.opt.wrong,.opt.correct::after,.opt.wrong::after,.score-pop,.result .score-ring,.nv-tile,.nv-src-card,.nv-stage{animation:none}
 }
 </style>
 </head>
@@ -718,6 +897,20 @@ footer .follow a svg{width:16px;height:16px;flex:none}
   </footer>
 </main>
 
+<!-- ================= LEARN MODE PAGE (full-screen) ================= -->
+<div id="learnPage" role="dialog" aria-modal="true" aria-label="Learn Mode page">
+  <div class="learn-page-bar">
+    <div class="learn-page-bar-in">
+      <button type="button" class="btn-back" id="learnBack">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        Back
+      </button>
+      <div class="learn-page-title"><span id="learnPageName">Learn Mode</span><small>Back dabao — Hub par wahi jagah wapas jaoge</small></div>
+    </div>
+  </div>
+  <div id="learnPageBody"></div>
+</div>
+
 <script>
 var ICON = {
   photo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M21 16l-5-5-9 9"/></svg>',
@@ -1071,8 +1264,8 @@ function initCourse(containerId) {
     answered = (rec.marks[idx] !== undefined);
     var L = lessons[idx];
     var score = runScore(containerId);
-    bar.style.width = Math.round((idx / lessons.length) * 100) + "%";
-    label.textContent = "Lesson " + (idx + 1) + " of " + lessons.length + "  •  Score: " + score + " / " + lessons.length;
+    bar.style.width = Math.round(((idx + (answered ? 1 : 0)) / lessons.length) * 100) + "%";
+    label.textContent = "Lesson " + (idx + 1) + " of " + lessons.length + "  •  XP Score: " + score + " / " + lessons.length;
 
     var html = '<div class="lesson-box">' +
       '<p class="lesson-tag">Lesson ' + (idx + 1) + ' &middot; Notes Page</p>' +
@@ -1126,6 +1319,8 @@ function initCourse(containerId) {
       stage.querySelector("[data-next]").addEventListener("click", function () {
         idx++;
         if (idx >= lessons.length) { finish(); } else { render(); }
+        var lp = document.getElementById("learnPage");
+        if (lp && lp.classList.contains("open")) lp.scrollTo({ top: 0, behavior: "smooth" });
       });
     }
     if (answered) markAnsweredUI();
@@ -1138,8 +1333,16 @@ function initCourse(containerId) {
         rec.marks[idx] = (chosen === L.answer) ? 1 : 0;
         saveRec();
         if (chosen !== L.answer) btn.classList.add("wrong");
-        label.textContent = "Lesson " + (idx + 1) + " of " + lessons.length + "  •  Score: " + runScore(containerId) + " / " + lessons.length;
+        bar.style.width = Math.round(((idx + 1) / lessons.length) * 100) + "%";
+        label.textContent = "Lesson " + (idx + 1) + " of " + lessons.length + "  •  XP Score: " + runScore(containerId) + " / " + lessons.length;
         markAnsweredUI();
+        if (chosen === L.answer) {
+          var pop = document.createElement("span");
+          pop.className = "score-pop";
+          pop.textContent = "+1 XP";
+          btn.appendChild(pop);
+          setTimeout(function () { if (pop.parentNode) pop.parentNode.removeChild(pop); }, 1300);
+        }
         renderRecord();
       });
     });
@@ -1176,21 +1379,77 @@ initCourse("learn2");
 initCourse("learn3");
 renderRecord();
 
+/* ---------- LEARN MODE FULL-SCREEN PAGE + BACK ---------- */
+var learnPage = document.getElementById("learnPage");
+var learnPageBody = document.getElementById("learnPageBody");
+var learnPageName = document.getElementById("learnPageName");
+var learnBackBtn = document.getElementById("learnBack");
+var learnState = null; /* {box, btn, placeholder, scrollY, pendingTarget} */
+
+function openLearnPage(id, btn) {
+  if (learnState) return;
+  var box = document.getElementById(id);
+  if (!box) return;
+  var placeholder = document.createComment("learn-home-" + id);
+  box.parentNode.insertBefore(placeholder, box);
+  learnState = { box: box, btn: btn, placeholder: placeholder, scrollY: window.scrollY || window.pageYOffset || 0, pendingTarget: null };
+  learnPageBody.appendChild(box);
+  box.classList.add("open");
+  var head = box.querySelector(".learn-head h4");
+  learnPageName.textContent = head ? head.textContent : "Learn Mode";
+  learnPage.classList.add("open");
+  learnPage.scrollTop = 0;
+  document.body.classList.add("learn-locked");
+  btn.setAttribute("aria-expanded", "true");
+  if (!box._started) { box._started = true; box._start(false); }
+  try { history.pushState({ learnPage: id }, "", "#learn-" + id); } catch (e) {}
+  learnBackBtn.focus();
+}
+
+function closeLearnPage() {
+  if (!learnState) return;
+  var st = learnState;
+  learnState = null;
+  st.box.classList.remove("open");
+  if (st.placeholder.parentNode) st.placeholder.parentNode.insertBefore(st.box, st.placeholder);
+  if (st.placeholder.parentNode) st.placeholder.parentNode.removeChild(st.placeholder);
+  learnPage.classList.remove("open");
+  document.body.classList.remove("learn-locked");
+  st.btn.setAttribute("aria-expanded", "false");
+  renderRecord();
+  if (st.pendingTarget) {
+    var t = document.getElementById(st.pendingTarget);
+    if (t) { t.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+  }
+  window.scrollTo(0, st.scrollY);
+  st.btn.focus();
+}
+
 document.querySelectorAll("[data-open-learn]").forEach(function (btn) {
   btn.addEventListener("click", function () {
-    var id = btn.getAttribute("data-open-learn");
-    var box = document.getElementById(id);
-    var isOpen = box.classList.contains("open");
-    if (isOpen) {
-      box.classList.remove("open");
-      btn.setAttribute("aria-expanded", "false");
-    } else {
-      box.classList.add("open");
-      btn.setAttribute("aria-expanded", "true");
-      if (!box._started) { box._started = true; box._start(false); }
-      box.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+    openLearnPage(btn.getAttribute("data-open-learn"), btn);
   });
+});
+
+/* Back button + browser back dono ek hi raste se */
+learnBackBtn.addEventListener("click", function () {
+  if (learnState && history.state && history.state.learnPage) history.back();
+  else closeLearnPage();
+});
+window.addEventListener("popstate", function () {
+  if (learnState) closeLearnPage();
+});
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape" && learnState) learnBackBtn.click();
+});
+/* Result screen ka "View My Record" — page band karke record par le jao */
+learnPageBody.addEventListener("click", function (e) {
+  var a = e.target.closest ? e.target.closest('a[href="#record"]') : null;
+  if (!a || !learnState) return;
+  e.preventDefault();
+  learnState.pendingTarget = "record";
+  if (history.state && history.state.learnPage) history.back();
+  else closeLearnPage();
 });
 
 /* ---------- PLAYLIST ACCORDION (rooms) ---------- */
