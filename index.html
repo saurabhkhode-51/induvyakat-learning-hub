@@ -1470,6 +1470,255 @@ html{-webkit-text-size-adjust:100%}
 @media (max-width:640px){
   .plnav-btn-main{min-height:58px;padding:13px 16px;font-size:.95rem}
 }
+
+/* ============================================================
+   PHONE KE STYLE ME — asal phone-app layout (360px / 390px)
+   Laptop/desktop bilkul waisa hi; ye block sirf phone par hai.
+   Ek column, bade tap button, kala bada text, koi cheez
+   screen se bahar nahi, koi horizontal scroll nahi.
+   ============================================================ */
+@media (max-width:720px){
+  html{scroll-padding-top:128px}
+  body{font-size:16px;-webkit-tap-highlight-color:transparent}
+  img,svg,video{max-width:100%}
+  button,a,.nv-flip{touch-action:manipulation}
+  section[id],#record,#video1,#video2,#video3{scroll-margin-top:128px}
+  .wrap{padding:0 14px}
+
+  /* --- Upar nav: pehli patti brand + channel icon,
+         dusri patti me 4 options, bade dabane layak --- */
+  .topbar-in{padding:8px 12px 10px;gap:8px}
+  .topbar-brand{order:1;min-height:44px;min-width:0;font-size:.94rem;gap:8px}
+  .tb-face{width:34px;height:34px}
+  .free-badge{display:none}
+  .nav-socials{order:2;margin-left:auto;gap:5px}
+  .nav-socials .soc{width:34px;height:34px;min-height:34px}
+  .nav-socials .soc svg{width:15px;height:15px}
+  .soc::after{display:none}
+  .topbar-links{order:3;flex:1 1 100%;width:100%;margin-left:0;
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .topbar-links a{min-width:0;min-height:48px;padding:8px 3px;font-size:.86rem;
+    line-height:1.18;white-space:normal;text-align:center;justify-content:center;
+    overflow-wrap:break-word;border-radius:12px}
+
+  /* --- Hero stack: headline pura, phir picture,
+         phir samjhaya text, phir pure-chaade CTA --- */
+  .hero-wrap{padding:22px 16px 28px}
+  .hero-grid{display:flex;flex-direction:column;gap:16px}
+  .hero-copy{display:contents}
+  .kicker{order:1;align-self:flex-start;margin:0;font-size:.72rem;
+    letter-spacing:.1em;padding:8px 13px;line-height:1.35}
+  h1{order:2;margin:0;font-size:clamp(2rem,9vw,2.5rem);line-height:1.14;
+    color:#000;overflow-wrap:break-word}
+  h1 .gold{text-decoration-thickness:5px;text-underline-offset:6px}
+  .hero-figure{order:3;width:100%;margin:0}
+  .hero-img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;
+    border-radius:18px;transform:none}
+  .hero-figure figcaption{margin-top:10px;font-size:.9rem;line-height:1.45}
+  .hindi{order:4;margin:0;font-size:1.05rem;line-height:1.62;color:#111;max-width:none}
+  .hero-ctas{order:5;width:100%;align-self:stretch;flex-direction:column;
+    gap:10px;margin:0}
+  .hero-ctas .btn{width:100%;min-height:58px;padding:16px 18px;font-size:1.06rem}
+  .hero-socials{order:6;margin:0;gap:8px}
+  .hero-socials .soc{width:40px;height:40px;min-height:40px}
+  .hero-socials .soc svg{width:17px;height:17px}
+  .hero-trust{order:7;margin:0;font-size:.94rem;line-height:1.65;color:#14532d}
+
+  /* --- Section heads: kala, bada, kata nahi --- */
+  .sec-head{margin:40px 0 14px}
+  .sec-eyebrow{font-size:.76rem;line-height:1.4}
+  .sec-head h2{font-size:1.62rem;line-height:1.22;color:#000;overflow-wrap:break-word}
+  .sec-head p{font-size:1rem;line-height:1.6;color:#111}
+
+  /* --- Roadmap: 3 dabbe ek ke neeche ek, teer neeche --- */
+  .road-strip{flex-direction:column;gap:8px;margin-bottom:24px}
+  .road-node{width:100%;padding:19px 16px;border-radius:18px}
+  .road-node b{font-size:1.1rem;line-height:1.3}
+  .road-node small{font-size:.9rem;line-height:1.45}
+  .road-arrow{align-self:center;transform:rotate(90deg);font-size:1.55rem;line-height:1}
+
+  /* --- Level packing pill: puri chaudi, text kata nahi --- */
+  .plnav-label{font-size:.82rem;line-height:1.45;margin-bottom:10px}
+  .plnav-btns{flex-direction:column;gap:10px}
+  .plnav-btn{width:100%;flex:1 1 100%;min-height:62px;padding:14px 16px;
+    border-radius:18px;font-size:.96rem;line-height:1.35}
+  .plnav-btn .plnav-num{width:32px;height:32px;font-size:.9rem}
+  .plnav-btn .plnav-txt{min-width:0;overflow-wrap:break-word}
+  .plnav-btn-main{min-height:64px;font-size:1rem}
+  .pl-panel-pad{padding:12px 0 8px}
+
+  /* --- Playlist / room --- */
+  .room-img img{height:180px}
+  .playlist-head{flex-direction:column;align-items:stretch;gap:14px;padding:17px 16px}
+  .playlist-head-main{flex:1 1 auto;min-width:0}
+  .playlist-head h2{font-size:1.32rem;line-height:1.28;overflow-wrap:break-word}
+  .playlist-desc{font-size:.99rem;line-height:1.5}
+  .playlist-progress{flex-direction:column;align-items:stretch;gap:7px}
+  .playlist-progress-bar{width:100%;max-width:none;height:10px}
+  .playlist-progress-text{font-size:.88rem;line-height:1.45}
+  .playlist-link{width:100%;justify-content:center;min-height:52px;font-size:.95rem}
+  .playlist-body{padding:12px}
+  .playlist.slim .playlist-body{padding:12px}
+  .empty-card{padding:18px 14px;line-height:1.55}
+
+  /* --- Video cards: ek column, picture upar, button pure chaade --- */
+  .cards{grid-template-columns:1fr;gap:16px}
+  .vcard{min-width:0;border-radius:20px}
+  .vimg img{width:100%;height:190px}
+  .vcard-top{padding:18px 16px 0}
+  .vmeta{gap:7px}
+  .vnum,.status,.series,.lesson-chip{font-size:.76rem;line-height:1.35}
+  .vcard h3{font-size:1.3rem;line-height:1.3;color:#000;overflow-wrap:break-word}
+  .vcard .desc{font-size:1rem;line-height:1.6;color:#111}
+  .card-rec{margin:12px 16px 0;line-height:1.5}
+  .card-progress{margin:10px 16px 0}
+  .vactions{flex-direction:column;flex-wrap:nowrap;gap:10px;padding:15px 16px 17px}
+  .vactions .btn{flex:1 1 auto;width:100%;min-height:56px;padding:15px 14px;
+    font-size:1rem;line-height:1.3;white-space:normal;text-align:center}
+
+  /* --- Kaise seekho / FAQ / My Record: sab stack --- */
+  .how{grid-template-columns:1fr;gap:12px}
+  .how-step{padding:20px 18px;border-radius:18px}
+  .how-step h3{font-size:1.12rem;color:#000}
+  .how-step p{font-size:1rem;line-height:1.6;color:#111}
+  .faq{grid-template-columns:1fr;gap:12px}
+  .faq-item{padding:18px;border-radius:18px}
+  .faq-item p{font-size:.99rem;line-height:1.6;color:#111}
+  .rec-card{padding:17px 16px;border-radius:18px}
+  .rec-head{flex-direction:column;align-items:flex-start;gap:5px}
+  .rec-head h3{font-size:1.08rem;line-height:1.35;overflow-wrap:break-word}
+  .rec-meta{font-size:.95rem;line-height:1.55}
+  .rec-ans p{overflow-wrap:anywhere;line-height:1.55}
+  .rec-note{line-height:1.55}
+  .rec-clear{min-height:48px;padding:10px 4px;font-size:.92rem}
+
+  /* --- Footer stack, screen se bahar nahi --- */
+  footer{width:auto;margin:48px -14px 0;padding:36px 16px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  footer .fbrand{flex-wrap:wrap;line-height:1.3}
+  footer p{line-height:1.55;overflow-wrap:break-word}
+  footer .follow{flex-direction:column;gap:10px}
+  footer .follow a{flex:1 1 auto;width:100%;justify-content:center;min-height:52px;
+    padding:13px 14px;font-size:.93rem;line-height:1.4;overflow-wrap:anywhere}
+
+  /* --- Learn Mode phone par: notes card puri chaudi,
+         kala bada text, bade tap button, XP bar saaf --- */
+  .learn-page-bar{padding:10px 12px}
+  .learn-page-bar-in{gap:10px}
+  .btn-back{flex:none;min-height:50px;padding:11px 17px;font-size:1rem}
+  .learn-page-title{flex:1 1 auto;min-width:0;font-size:.94rem;line-height:1.3;
+    overflow-wrap:break-word}
+  .learn-page-title small{line-height:1.35}
+  #learnPageBody{padding:12px 10px calc(52px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #learnPageBody .learn{padding:18px 12px 20px;border-radius:20px}
+  .learn-head h4{font-size:1.32rem;line-height:1.3;color:#000}
+  .learn-sub{font-size:1rem;line-height:1.6;color:#111}
+  .progress{height:12px}
+  .progress-label{display:block;margin:10px 0 16px;padding:7px 13px;
+    border-radius:12px;font-size:.9rem;line-height:1.45}
+  .lesson-box{padding:19px 14px;border-radius:18px}
+  .lesson-tag{max-width:100%;white-space:normal;line-height:1.4;font-size:.76rem}
+  .lesson-box h5{font-size:1.45rem;line-height:1.3;color:#000;overflow-wrap:break-word}
+  .lesson-body{font-size:1.05rem;line-height:1.65;color:#111}
+  .nv{padding:2px 0 0}
+  .nv-cap{font-size:1rem;line-height:1.58;padding:13px 15px;color:#111}
+  .nv-split,.nv-exif{grid-template-columns:1fr;gap:12px}
+  .nv-panel{padding:16px 15px}
+  .nv-panel p{font-size:1rem;line-height:1.6;color:#111}
+  .nv-trow,.nv-line{flex-wrap:wrap;gap:3px 12px;font-size:.99rem;line-height:1.5}
+  .nv-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  .nv-tile{padding:17px 7px 14px;font-size:.96rem;line-height:1.35;overflow-wrap:break-word}
+  .nv-src,.nv-stages{grid-template-columns:1fr;gap:11px}
+  .nv-src-card{padding:19px 14px 16px}
+  .nv-stage{padding:16px 15px}
+  .nv-stage small{font-size:.94rem;line-height:1.55}
+  .nv-bubble{max-width:none;font-size:1.05rem;line-height:1.55}
+  .nv-page{padding:15px 14px}
+  .nv-photo{min-height:150px}
+  .nv-exif-panel{font-size:.86rem;padding:14px}
+  .nv-exif-panel div{flex-wrap:wrap}
+  .nv-bar{height:auto;min-height:48px;padding:11px 14px;font-size:1.12rem;line-height:1.32}
+  .nv-bar-label{font-size:.97rem;line-height:1.5}
+  .nv-big{font-size:1.55rem}
+  .nv-qbig{font-size:1.12rem;line-height:1.45}
+  .nv-raw span{font-size:.96rem;padding:8px 14px}
+  .nv-shield{align-items:flex-start}
+  .nv-dash{padding:17px 15px}
+  .nv-dash-top{flex-direction:column;align-items:flex-start;gap:8px}
+  .nv-dash .nv-bars{max-width:100%;overflow:hidden}
+  .nv-flip-hint span{display:block;padding:10px 14px;line-height:1.45}
+  /* Panna palatna phone tap par: dusra panna pura, andar scroll nahi */
+  .nv-flip.flipped .nv-flip-inner{min-height:1120px}
+  .nv-back{padding:21px 14px 18px;overflow-y:auto}
+  .nv-back .pdf-title{font-size:1.58rem;line-height:1.2}
+  .pdf-stage{flex-direction:column;align-items:stretch;gap:11px}
+  .pdf-card{flex:none;width:100%;max-width:none;padding:16px 14px 14px}
+  .pdf-card b{font-size:1.16rem;line-height:1.35}
+  .pdf-card p{font-size:.97rem;line-height:1.55}
+  .pdf-vs{align-self:center}
+  .pdf-arrow{align-self:center;transform:rotate(90deg);line-height:1}
+  .nv-flip.flipped .pdf-arrow{animation:none}
+  .pdf-steps,.pdf-steps.three{grid-template-columns:1fr;gap:11px}
+  .pdf-step{padding:16px 13px 14px}
+  .pdf-step b{font-size:1.04rem}
+  .pdf-step small{font-size:.92rem;line-height:1.5}
+  .pdf-tiles{gap:10px}
+  .pdf-tile{flex:1 1 42%;width:auto;padding:15px 7px 13px}
+  .pdf-bars i{width:24px}
+  .pdf-hbar .track{height:36px}
+  .pdf-hbar p{font-size:.95rem;line-height:1.5}
+  .pdf-bigline{font-size:1.13rem;line-height:1.5}
+  .pdf-chip{font-size:.9rem;padding:8px 13px;line-height:1.35}
+  .pdf-row{flex-wrap:wrap;font-size:.94rem;line-height:1.5}
+  /* Sawaal + answer cards bade tap layak */
+  .q-label{font-size:.78rem}
+  .question{font-size:1.16rem;line-height:1.45;color:#000}
+  .options{gap:11px}
+  .opt{min-height:64px;padding:14px;gap:11px;font-size:1.04rem;line-height:1.45;color:#000}
+  .opt>span:last-child{min-width:0;overflow-wrap:break-word}
+  .opt .letter{width:40px;height:40px;flex:none}
+  .feedback{font-size:1.01rem;line-height:1.55;padding:14px 15px}
+  .btn-next{width:100%;min-height:60px;padding:16px 18px;font-size:1.08rem}
+  .write-label{font-size:1.02rem}
+  .write-prompt{font-size:1rem;line-height:1.55;color:#111}
+  .write-area{min-height:92px;padding:13px;font-size:16px;line-height:1.55}
+  .write-row{flex-direction:column;align-items:stretch;gap:9px}
+  .btn-save{width:100%;min-height:54px;font-size:1rem}
+  .write-saved{text-align:center}
+  .result{padding:12px 2px 4px}
+  .result .r-actions{flex-direction:column;align-items:stretch;gap:10px}
+  .result .r-actions .btn{width:100%;min-height:56px}
+  /* Peeche-aage button bade, dots neeche puri patti me */
+  .lesson-nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:11px;
+    bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .btn-lesson-nav{flex:none;width:100%;min-height:58px;padding:12px 8px;
+    font-size:.97rem;line-height:1.3}
+  .btn-prev-lesson{grid-column:1;grid-row:1}
+  .btn-next-lesson{grid-column:2;grid-row:1}
+  .lesson-dots{grid-column:1/-1;grid-row:2;flex:none;flex-wrap:wrap;
+    justify-content:center;gap:8px}
+  .lesson-dot{width:44px;height:44px;min-height:44px;flex:none}
+}
+
+/* Chhota phone (360px ke aas-paas) — text kata na ho */
+@media (max-width:400px){
+  .topbar-brand{font-size:.87rem;gap:7px}
+  .tb-face{width:31px;height:31px}
+  .nav-socials{gap:4px}
+  .nav-socials .soc{width:31px;height:31px;min-height:31px}
+  .nav-socials .soc svg{width:14px;height:14px}
+  .topbar-links{gap:5px}
+  .topbar-links a{font-size:.8rem;padding:8px 2px}
+  h1{font-size:1.98rem}
+  .hero-img{aspect-ratio:16/11}
+  .sec-head h2{font-size:1.5rem}
+  .plnav-btn{font-size:.93rem;padding:13px 14px}
+  .vcard h3{font-size:1.22rem}
+  .btn-back{padding:11px 14px}
+  .learn-page-title{font-size:.88rem}
+  .lesson-box h5{font-size:1.34rem}
+  .opt{font-size:1rem;padding:13px 12px}
+  .btn-lesson-nav{font-size:.92rem;padding:11px 6px}
+}
 </style>
 </head>
 <body>
