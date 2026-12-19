@@ -1285,6 +1285,183 @@ html{-webkit-text-size-adjust:100%}
   .topbar-links a{font-size:.8rem;padding:10px 1px}
   .hero-img{height:190px}
 }
+
+/* ---------- SIMPLE PAR ACHA : saaf premium design, layer kam ----------
+   Ek safed card, ek patli hari border, kala bada text, hara + sunehra
+   sirf do accent. Nested frame, moti border, 3D edge, chamak — sab hata. */
+.learn{background:#f4faf5}
+#learnPage{background:#eef6f0}
+#learnPageBody .learn{box-shadow:0 10px 34px rgba(8,61,30,.10)}
+.learn-sub{color:#222;font-weight:600}
+.lesson-box{background:#fff;border:1px solid #d9eadd;border-radius:20px;padding:26px;
+  box-shadow:0 10px 30px rgba(8,61,30,.08);animation:gamePop .45s ease both}
+.lesson-box h5{color:#000;text-shadow:none;font-size:clamp(1.4rem,4vw,1.8rem);margin:14px 0 12px}
+.lesson-body{color:#161616;font-size:1.07rem;line-height:1.65;font-weight:550}
+.lesson-tag{background:#e7f6ec;color:#0d5c30;border:none;box-shadow:none;
+  padding:6px 14px;font-size:.78rem;letter-spacing:.09em;margin-bottom:0}
+.lesson-tag::after{display:none}
+
+/* XP bar — patli, saaf */
+.progress{height:10px;background:#e2efe4;border:none;box-shadow:none;border-radius:999px;overflow:hidden}
+.progress-bar{background:linear-gradient(90deg,#17a34a,#ffb700);animation:none}
+.progress-label{background:#fdf3d7;color:#7c4a03;box-shadow:none;font-size:.88rem;padding:5px 13px;margin:10px 0 18px}
+
+/* Notes card — ek hi safed card, ek patli border */
+.nv{background:transparent;border:none;border-radius:0;padding:4px 0 0;
+  box-shadow:none;animation:none;overflow:visible}
+.nv::after{display:none}
+.nv-cap{background:#eef7f0;border:none;border-radius:12px;box-shadow:none;
+  margin-top:20px;padding:13px 17px;color:#111;font-size:1.02rem;font-weight:650;line-height:1.55}
+.nv-cap b{color:#0d5c30}
+
+/* Andar ke hisse — frame nahi, sirf halki tint patti */
+.nv-panel,.nv-tile,.nv-src-card,.nv-stage{--edge:none;border:none;border-radius:14px;
+  background:#f2f8f3;box-shadow:none;transition:none}
+.nv-split{gap:14px}
+.nv-panel{padding:18px}
+.nv-split .nv-panel:nth-child(2){background:#fdf6e3}
+.nv-panel:hover,.nv-tile:hover,.nv-src-card:hover,.nv-stage:hover{transform:none;box-shadow:none}
+.nv-panel-t{color:#000;text-shadow:none;font-size:1.06rem;padding-right:0;margin-bottom:12px}
+.nv-panel p{color:#161616;font-size:1rem;line-height:1.6}
+.nv-trow{border-bottom:1px solid #dceade;padding:9px 2px;color:#111;font-size:1rem;font-weight:650}
+.nv-trow:last-child{border-bottom:none}
+.nv-trow b{color:#0d7a35}
+.nv-split .nv-panel:nth-child(2) .nv-trow{border-bottom-color:#f0e2bd}
+.g3d-badge{display:none}
+.nv-qbig{color:#000;text-shadow:none;font-size:1.16rem;line-height:1.45}
+.nv-big{color:#0d7a35;text-shadow:none;font-size:1.7rem}
+.nv-panel.night{background:#0d3d20;color:#fff}
+.nv-panel.night p{color:#e6f4ea}
+.nv-panel.night .nv-big{color:#ffd75e}
+
+/* Point wali satar — chhota nishan + kala text, halki patti */
+.nv-dirty{background:#fbf0ee;border:none;border-radius:10px;box-shadow:none;
+  color:#111;font-size:1rem;font-weight:650;padding:11px 14px 11px 34px;position:relative}
+.nv-dirty::before{content:"\2715";position:absolute;left:13px;top:50%;transform:translateY(-50%);
+  color:#c0392b;font-weight:900;font-size:.85rem}
+.nv-decision{background:#fbf0ee;border:none;box-shadow:none;color:#8c2323;border-radius:10px;padding:11px 14px}
+.nv-good-decision{background:#e7f6ec;border:none;box-shadow:none;color:#0d5c30;border-radius:10px;padding:11px 14px}
+.nv-arrow{color:#0d7a35;font-size:1.05rem;text-shadow:none;margin:6px 0}
+
+/* Bada number — saaf badge, extra frame nahi */
+.nv-bar{height:46px;border:none;border-radius:12px;box-shadow:none;text-shadow:none;
+  font-size:1.25rem;padding:0 16px;color:#fff}
+.nv-bar.gold{background:linear-gradient(90deg,#f59e0b,#ffb700);color:#3a2400}
+.nv-bar.blue{background:linear-gradient(90deg,#0d7a35,#17a34a)}
+.nv-bar-label{color:#111;font-size:.98rem;font-weight:700;margin-top:8px}
+
+/* Tiles / source / stages — halki tint, saaf icon */
+.nv-tiles,.nv-src,.nv-stages{gap:12px}
+.nv-tile{padding:18px 8px 15px;font-size:.98rem;color:#000}
+.nv-tiles .nv-tile:nth-child(2),.nv-tiles .nv-tile:nth-child(4){background:#fdf6e3}
+.nv-tiles .nv-tile:nth-child(3),.nv-tiles .nv-tile:nth-child(5){background:#f2f8f3}
+.nv-ic{color:#0d7a35;font-size:1.45rem;text-shadow:none;min-height:40px;margin-bottom:7px}
+.nv-ic svg{width:34px;height:34px;filter:none}
+.nv-src-card{padding:20px 12px 17px}
+.nv-src .nv-src-card:nth-child(2),.nv-stages .nv-stage:nth-child(2){background:#fdf6e3}
+.nv-src-card svg{width:54px;height:54px;padding:13px;border-radius:50%;color:#0d7a35;
+  background:#dff0e3;box-shadow:none;animation:none}
+.nv-src-card:nth-child(2) svg{background:#f7e8bd;color:#92600a;box-shadow:none}
+.nv-src-card:nth-child(3) svg{background:#dff0e3;color:#0d7a35;box-shadow:none}
+.nv-src-card b{color:#000;font-size:1.08rem;margin-top:11px}
+.nv-src-card small{color:#333;font-size:.9rem;font-weight:650}
+.nv-src-card .nv-sym{width:56px;height:56px;border-radius:50%;font-size:1.7rem;color:#0d7a35;
+  background:#dff0e3;box-shadow:none;text-shadow:none;animation:none}
+.nv-src-card:nth-child(2) .nv-sym{background:#f7e8bd;color:#92600a;box-shadow:none}
+.nv-src-card:nth-child(3) .nv-sym{background:#dff0e3;color:#0d7a35;box-shadow:none}
+.nv-stage{padding:17px 16px}
+.nv-stage b{color:#000;font-size:1.02rem;padding-right:0}
+.nv-stage small{color:#333;font-size:.92rem;line-height:1.5;font-weight:650}
+
+/* Bubble, khata page, chips, funnel — sab halka */
+.nv-bubble{background:#eef7f0;border:none;border-radius:14px;box-shadow:none;
+  color:#0d3d20;font-size:1.08rem;padding:14px 18px}
+.nv-bubble small{color:#444}
+.nv-page{background:#f2f8f3;border:none;border-radius:14px;box-shadow:none;padding:16px 18px;margin-top:14px}
+.nv-page-title{color:#0d5c30;font-size:.95rem;margin-bottom:8px}
+.nv-line{color:#111;border-bottom:1px solid #dceade;padding:7px 0;font-size:.98rem;line-height:1.5}
+.nv-line:last-child{border-bottom:none}
+.nv-line b{color:#0d7a35}
+.nv-raw{gap:9px}
+.nv-raw span{background:#fdf3d7;border:none;box-shadow:none;color:#111;
+  font-size:1rem;padding:8px 16px;border-radius:999px}
+.nv-funnel-shape{filter:none;background:linear-gradient(180deg,#ffb700,#17a34a)}
+.nv-bars i{background:linear-gradient(180deg,#2fbf71,#0d7a35);box-shadow:none}
+.nv-out{color:#111;font-size:1.02rem}
+.nv-out b{color:#0d5c30}
+.nv-photo{border:none;border-radius:14px}
+.nv-exif-panel{background:#0d3d20;border:none;border-radius:14px;box-shadow:none;color:#e6f4ea}
+.nv-exif-panel span{color:#ffd75e}
+.nv-photo-card{border:2px solid #fff;box-shadow:0 4px 12px rgba(8,61,30,.16)}
+.nv-shield svg{width:52px;height:52px;padding:12px;border-radius:50%;color:#0d7a35;background:#dff0e3;box-shadow:none}
+.nv-shield p{color:#161616;font-size:.98rem}
+.nv-shield b{color:#000}
+.nv-dash{border:none;border-radius:16px;box-shadow:none;padding:20px}
+.nv-dash-num{text-shadow:none}
+.nv-dash .nv-bars i{background:linear-gradient(180deg,#ffd75e,#57c878)}
+
+/* Panna palatne ka hint — halka */
+.nv-flip-hint{font-weight:800;font-size:.92rem;margin:12px 0 18px}
+.nv-flip-hint span{background:#fdf3d7;border:none;border-radius:999px;padding:8px 18px;color:#7c4a03}
+
+/* Sawaal + answer — saaf card, ek accent */
+.q-label{background:#0d7a35;box-shadow:none;font-size:.8rem;padding:5px 14px}
+.question{color:#000;font-size:1.2rem}
+.options{gap:11px}
+.opt{background:#fff;border:1.5px solid #d9eadd;border-radius:14px;box-shadow:none;
+  padding:15px 17px;font-size:1.06rem;color:#000;min-height:60px;transition:border-color .15s ease,background .15s ease}
+.opt .letter{width:38px;height:38px;background:#e7f6ec;color:#0d5c30;box-shadow:none;font-size:1rem}
+.opt:nth-child(2) .letter,.opt:nth-child(3) .letter,.opt:nth-child(4) .letter{background:#e7f6ec;color:#0d5c30;box-shadow:none}
+.opt:hover:not(:disabled){transform:none;border-color:#17a34a;background:#f6fbf7;box-shadow:none}
+.opt:active:not(:disabled){transform:none;box-shadow:none}
+.opt.correct{border-color:#17a34a;background:#eaf7ee;animation:none}
+.opt.correct .letter{background:#17a34a;color:#fff}
+.opt.correct::after{width:34px;height:34px;font-size:1.15rem;box-shadow:none}
+.opt.wrong{border-color:#e0a49c;background:#fdf2f0}
+.opt.wrong .letter{background:#c0392b;color:#fff}
+.opt.wrong::after{width:34px;height:34px;font-size:1.05rem;box-shadow:none}
+.feedback{border:none;border-radius:12px;font-size:1.02rem}
+.feedback.ok{background:#e7f6ec;color:#0d3d20}
+.feedback.no{background:#fbf0ee;color:#5c0d04}
+.btn-next{background:#0d7a35;box-shadow:0 8px 20px rgba(13,122,53,.25);border-radius:14px}
+.btn-next:hover{background:#0d8a3c;transform:none}
+.btn-next:active{transform:none;box-shadow:0 4px 12px rgba(13,122,53,.25)}
+.write-label{color:#000}
+.write-area{border:1.5px solid #d9eadd;background:#fff;color:#000;border-radius:12px}
+.write-area:focus{border-color:#17a34a;box-shadow:0 0 0 3px rgba(23,163,74,.18)}
+.btn-save{background:#ffb700;color:#3a2400;box-shadow:none;border-radius:12px}
+.btn-save:hover{background:#ffc61a}
+.result .score-ring{border:3px solid #ffb700;background:#fdf6e3;animation:none;box-shadow:none}
+
+/* Upar Back bar + neeche lesson nav — saaf, halka */
+.learn-page-bar{background:#0d3d20;box-shadow:0 4px 16px rgba(8,61,30,.25)}
+.btn-back{background:#ffb700;box-shadow:none}
+.btn-back:hover{transform:none}
+.btn-back:active{transform:none;box-shadow:none}
+.lesson-nav{background:#fff;border:1px solid #d9eadd;border-radius:18px;
+  box-shadow:0 12px 30px rgba(8,61,30,.14);padding:12px}
+.btn-lesson-nav{border-radius:13px;box-shadow:none}
+.btn-prev-lesson{background:#fdf3d7;color:#7c4a03;box-shadow:none}
+.btn-next-lesson{background:#0d7a35;color:#fff;box-shadow:none;text-shadow:none}
+.btn-lesson-nav:hover:not(:disabled){transform:none}
+.btn-lesson-nav:active:not(:disabled){transform:none;box-shadow:none}
+.btn-lesson-nav:disabled{background:#eef1ee;color:#8a938a;box-shadow:none;opacity:1}
+.lesson-dot{border:1.5px solid #d9eadd;background:#f2f8f3;color:#111;box-shadow:none;width:44px;height:44px;min-height:44px}
+.lesson-dot:hover{transform:none}
+.lesson-dot.done{background:#17a34a;border-color:#17a34a;color:#fff}
+.lesson-dot.missed{background:#fdf3d7;border-color:#f0d48a;color:#7c4a03}
+.lesson-dot.current{background:#ffb700;border-color:#ffb700;color:#3a2400;transform:none;box-shadow:none}
+.lesson-dot.done::after{border-color:#17a34a}
+
+@media (max-width:640px){
+  .lesson-box{padding:19px 15px}
+  .nv-panel{padding:15px}
+  .lesson-nav{padding:10px}
+  .lesson-dot{width:40px;height:40px;min-height:40px}
+}
+@media (prefers-reduced-motion:reduce){
+  .lesson-box{animation:none}
+}
 </style>
 </head>
 <body>
