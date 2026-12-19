@@ -1001,14 +1001,159 @@ footer .copyright{margin-top:22px;padding-top:16px;border-top:1px solid rgba(255
 h1 .gold{background:none;-webkit-background-clip:initial;background-clip:initial;color:#000;
   text-decoration:underline;text-decoration-color:#ffb700;text-decoration-thickness:7px;text-underline-offset:8px}
 .card-progress{display:block;flex:none;height:16px;background:#dcfce7;border:2px solid #14532d}
-.nv-back{background:radial-gradient(420px 220px at 50% -40px,rgba(255,215,94,.65),transparent 65%),
-  linear-gradient(160deg,#fffdf2 0%,#eafff1 58%,#fff3c4 100%);color:#000;border-color:#b45309}
-.nv-back h6{color:#000;text-shadow:0 2px 0 #ffd75e}
-.nv-back-line{color:#111}
-.nv-back-line b{color:#000}
-.nv-back-num{color:#0d7a35;text-shadow:0 3px 0 #ffd75e}
-.nv-back-think{background:#fff;border-color:#b45309;color:#111}
-.nv-back-think b{color:#000}
+/* ============================================================
+   DUSRA PANNA — purane PDF notes jaisa: gehra navy/neela-hara,
+   sunehri badi heading, bada visual scene, kam shabd, ek badi
+   line — aur MUST ANIMATED (sikhane ke liye nazar tike).
+   ============================================================ */
+@keyframes pdfIn{0%{opacity:0;transform:translateY(26px) scale(.92)}60%{opacity:1;transform:translateY(-4px) scale(1.02)}100%{opacity:1;transform:none}}
+@keyframes pdfBarGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes pdfFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes pdfPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+@keyframes pdfArrow{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+@keyframes pdfTwinkle{0%,100%{opacity:.15;transform:scale(.7) rotate(0deg)}50%{opacity:1;transform:scale(1.25) rotate(35deg)}}
+@keyframes pdfShine{0%{transform:translateX(-170%) skewX(-18deg)}60%,100%{transform:translateX(340%) skewX(-18deg)}}
+@keyframes pdfDraw{from{stroke-dashoffset:320}to{stroke-dashoffset:0}}
+@keyframes pdfNumPop{0%{opacity:0;transform:scale(.5)}60%{opacity:1;transform:scale(1.12)}100%{opacity:1;transform:scale(1)}}
+.nv-back{color:#fff;border:3px solid #ffb700;padding:24px 22px 20px;
+  background:
+    radial-gradient(560px 260px at 50% -70px,rgba(255,183,0,.42),transparent 65%),
+    radial-gradient(420px 240px at 92% 110%,rgba(34,197,94,.30),transparent 65%),
+    radial-gradient(380px 220px at 4% 108%,rgba(20,184,166,.22),transparent 65%),
+    linear-gradient(160deg,#04121f 0%,#062a33 46%,#052e16 100%)}
+.nv-back::before{content:"";position:absolute;inset:9px;border:1.5px dashed rgba(255,215,94,.5);
+  border-radius:16px;pointer-events:none}
+.nv-back::after{content:"";position:absolute;top:0;bottom:0;left:0;width:30%;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(255,236,170,.20),transparent)}
+.nv-flip.flipped .nv-back::after{animation:pdfShine 2.8s ease-in-out .5s infinite}
+.pdf-spark{position:absolute;color:#ffd75e;font-size:1.05rem;pointer-events:none;text-shadow:0 0 12px rgba(255,183,0,.9)}
+.pdf-spark.s1{top:16px;left:20px}.pdf-spark.s2{top:52px;right:24px;font-size:.8rem}.pdf-spark.s3{bottom:20px;left:34px;font-size:.85rem}
+.nv-flip.flipped .pdf-spark{animation:pdfTwinkle 1.9s ease-in-out infinite}
+.nv-flip.flipped .pdf-spark.s2{animation-delay:.5s}.nv-flip.flipped .pdf-spark.s3{animation-delay:1s}
+.pdf-kicker{display:inline-block;background:linear-gradient(90deg,#ffe259,#ffb700);color:#1a1000;
+  font-weight:900;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;padding:6px 16px;border-radius:999px;
+  box-shadow:0 4px 0 #9a3412,0 10px 20px rgba(255,183,0,.4)}
+.nv-back .pdf-title{font-family:"Sora",sans-serif;font-weight:900;font-size:clamp(1.65rem,4.6vw,2.35rem);line-height:1.12;
+  margin:14px auto 4px;color:#ffd75e;letter-spacing:.01em;
+  text-shadow:0 3px 0 #9a3412,0 7px 20px rgba(0,0,0,.55)}
+.nv-back .pdf-title .w{color:#fff}
+/* Panna palatne par dusra panna pura khule — andar scroll na karna pade */
+.nv-flip-inner{transition:transform .85s cubic-bezier(.3,.7,.3,1),min-height .7s ease}
+.nv-flip.flipped .nv-flip-inner{min-height:624px}
+@media (max-width:640px){.nv-flip.flipped .nv-flip-inner{min-height:804px}}
+.pdf-stage{display:flex;align-items:stretch;justify-content:center;gap:12px;flex-wrap:wrap;margin:16px auto 6px;max-width:700px}
+.pdf-card{flex:1 1 175px;max-width:310px;border-radius:18px;padding:16px 16px 14px;color:#fff;text-align:center;
+  background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.05));
+  border:2.5px solid rgba(255,215,94,.8);
+  box-shadow:0 8px 0 rgba(0,0,0,.4),0 18px 32px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.25)}
+.pdf-card.green{border-color:#4ade80}
+.pdf-card.red{border-color:#f87171}
+.pdf-card small{display:block;color:#ffd75e;font-weight:900;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+.pdf-card.green small{color:#86efac}.pdf-card.red small{color:#fca5a5}
+.pdf-card b{display:block;font-family:"Sora",sans-serif;font-size:1.22rem;line-height:1.25;color:#fff}
+.pdf-card p{margin:7px 0 0;color:#d9fbe5;font-weight:650;font-size:.94rem;line-height:1.45}
+.pdf-card p b{display:inline;font-size:inherit;color:#ffe259}
+.pdf-icon{width:72px;height:72px;margin:0 auto 10px;display:grid;place-items:center;border-radius:22px;color:#fff;
+  background:linear-gradient(160deg,#ffb700,#ff7a1a);box-shadow:0 7px 0 #9a3412,0 16px 28px rgba(255,140,0,.45)}
+.pdf-icon.green{background:linear-gradient(160deg,#22c55e,#0d7a35);box-shadow:0 7px 0 #083d1e,0 16px 28px rgba(34,197,94,.4)}
+.pdf-icon svg{width:42px;height:42px}
+.nv-flip.flipped .pdf-icon{animation:backFloat 2.6s ease-in-out infinite}
+.pdf-sym{font-family:"Sora",sans-serif;font-weight:900;font-size:2.5rem;line-height:1;color:#ffd75e;
+  text-shadow:0 4px 0 #9a3412,0 8px 18px rgba(0,0,0,.5)}
+.pdf-vs,.pdf-arrow{align-self:center;flex:none}
+.pdf-vs{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;
+  font-family:"Sora",sans-serif;font-weight:900;font-size:1.05rem;color:#1a1000;
+  background:radial-gradient(circle at 32% 28%,#fff3c4,#ffb700 65%);
+  box-shadow:0 6px 0 #9a3412,0 14px 26px rgba(255,183,0,.5)}
+.nv-flip.flipped .pdf-vs{animation:pdfPulse 1.5s ease-in-out infinite}
+.pdf-arrow{font-size:2.1rem;font-weight:900;color:#ffd75e;text-shadow:0 3px 0 #9a3412,0 8px 16px rgba(0,0,0,.5)}
+.nv-flip.flipped .pdf-arrow{animation:pdfArrow 1.1s ease-in-out infinite}
+.pdf-num{font-family:"Sora",sans-serif;font-weight:900;font-size:clamp(2.4rem,7vw,3.6rem);line-height:1;color:#ffd75e;
+  text-shadow:0 4px 0 #9a3412,0 10px 24px rgba(0,0,0,.55)}
+.pdf-num.green{color:#4ade80;text-shadow:0 4px 0 #083d1e,0 10px 24px rgba(0,0,0,.55)}
+.pdf-num.sm{font-size:clamp(1.7rem,5vw,2.3rem)}
+.nv-flip.flipped .pdf-num{animation:pdfNumPop .7s cubic-bezier(.22,1.4,.36,1) both;animation-delay:var(--d,.25s)}
+.pdf-tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:11px;margin:16px auto 6px;max-width:640px}
+.pdf-tile{width:104px;border-radius:18px;padding:15px 6px 12px;text-align:center;color:#fff;
+  background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.05));
+  border:2.5px solid rgba(255,215,94,.8);box-shadow:0 7px 0 rgba(0,0,0,.4),0 16px 28px rgba(0,0,0,.3)}
+.pdf-tile svg{width:42px;height:42px;color:#ffd75e;filter:drop-shadow(0 4px 0 rgba(0,0,0,.35))}
+.pdf-tile .pdf-sym{font-size:2rem;display:block;min-height:42px}
+.pdf-tile b{display:block;margin-top:8px;font-family:"Sora",sans-serif;font-size:.98rem;color:#fff}
+.pdf-tile small{display:block;margin-top:3px;color:#b7f4cd;font-weight:700;font-size:.8rem;line-height:1.35}
+.pdf-bars{display:flex;align-items:flex-end;justify-content:center;gap:8px;height:92px;margin:8px 0 2px}
+.pdf-bars i{display:block;width:30px;height:var(--h,40px);border-radius:7px 7px 0 0;transform-origin:bottom;
+  background:linear-gradient(180deg,#ffe259,#ffb700 55%,#17a34a);
+  box-shadow:inset -6px 0 0 rgba(0,0,0,.18),0 6px 14px rgba(0,0,0,.35)}
+.nv-flip.flipped .pdf-bars i{animation:pdfBarGrow .85s cubic-bezier(.22,1.2,.36,1) both;animation-delay:var(--d,.3s)}
+.pdf-hbar{max-width:560px;margin:14px auto 4px;text-align:left}
+.pdf-hbar .track{height:40px;border-radius:12px;background:rgba(255,255,255,.12);
+  border:2px solid rgba(255,215,94,.55);overflow:hidden;box-shadow:inset 0 3px 8px rgba(0,0,0,.5)}
+.pdf-hbar .fill{height:100%;width:var(--w,50%);border-radius:9px;transform-origin:left;
+  background:linear-gradient(90deg,#17a34a,#a3e635 55%,#ffb700);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.45)}
+.pdf-hbar .fill.gold{background:linear-gradient(90deg,#ff7a1a,#ffb700)}
+.nv-flip.flipped .pdf-hbar .fill{animation:pdfFill 1.05s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d,.35s)}
+.pdf-hbar p{margin:7px 2px 0;color:#eafff1;font-weight:750;font-size:.96rem}
+.pdf-hbar p b{color:#ffe259}
+.pdf-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:16px auto 6px;max-width:700px}
+.pdf-steps.three{grid-template-columns:repeat(3,1fr)}
+.pdf-step{border-radius:16px;padding:15px 10px 13px;text-align:center;color:#fff;
+  background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.05));
+  border:2.5px solid rgba(255,215,94,.75);box-shadow:0 7px 0 rgba(0,0,0,.4),0 16px 28px rgba(0,0,0,.3)}
+.pdf-step .n{width:38px;height:38px;margin:0 auto 9px;border-radius:50%;display:grid;place-items:center;
+  font-family:"Sora",sans-serif;font-weight:900;color:#1a1000;background:radial-gradient(circle at 32% 28%,#fff3c4,#ffb700 65%);
+  box-shadow:0 5px 0 #9a3412}
+.pdf-step b{display:block;font-family:"Sora",sans-serif;font-size:1.02rem;color:#fff;line-height:1.25}
+.pdf-step small{display:block;margin-top:5px;color:#b7f4cd;font-weight:700;font-size:.84rem;line-height:1.4}
+.pdf-row{display:flex;justify-content:space-between;gap:10px;padding:6px 2px;border-bottom:1.5px dashed rgba(255,215,94,.45);
+  color:#eafff1;font-weight:700;font-size:.95rem;text-align:left}
+.pdf-row:last-child{border-bottom:none}
+.pdf-row b{display:inline;font-size:.95rem;color:#ffe259}
+.pdf-mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9rem;text-align:left}
+.pdf-mono .pdf-row span:first-child{color:#ffd75e;font-weight:800}
+.pdf-raw{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px auto 2px;max-width:520px}
+.pdf-raw span{background:rgba(255,255,255,.12);border:2px solid rgba(255,215,94,.7);color:#fff;
+  font-family:"Sora",sans-serif;font-weight:800;padding:7px 15px;border-radius:999px;box-shadow:0 5px 0 rgba(0,0,0,.35)}
+.pdf-funnel{width:150px;height:50px;margin:10px auto 2px;
+  background:linear-gradient(180deg,#ffb700,#ff7a1a 55%,#17a34a);
+  clip-path:polygon(0 0,100% 0,62% 100%,38% 100%);filter:drop-shadow(0 7px 0 rgba(0,0,0,.4))}
+.pdf-photo{border-radius:14px;overflow:hidden;border:2.5px solid #ffd75e;box-shadow:0 8px 0 rgba(0,0,0,.4)}
+.pdf-photo svg{width:100%;height:118px;display:block}
+.pdf-pile{position:relative;height:96px;margin-top:4px}
+.pdf-pile i{position:absolute;width:86px;height:60px;border-radius:9px;border:3px solid #fff;
+  box-shadow:0 8px 0 rgba(0,0,0,.35),0 16px 26px rgba(0,0,0,.4)}
+.pdf-pile i:nth-child(1){left:6%;top:22px;transform:rotate(-9deg);background:linear-gradient(160deg,#4ade80,#0d7a35)}
+.pdf-pile i:nth-child(2){left:34%;top:8px;transform:rotate(6deg);background:linear-gradient(160deg,#5eead4,#0f766e)}
+.pdf-pile i:nth-child(3){left:62%;top:26px;transform:rotate(-4deg);background:linear-gradient(160deg,#ffe259,#ff7a1a)}
+.pdf-line-svg{width:min(460px,92%);height:110px;margin:6px auto 0;display:block}
+.pdf-line-svg path{fill:none;stroke:#ffd75e;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:320;filter:drop-shadow(0 5px 0 rgba(0,0,0,.4))}
+.nv-flip.flipped .pdf-line-svg path{animation:pdfDraw 1.5s ease .35s both}
+.pdf-line-svg circle{fill:#4ade80;stroke:#fff;stroke-width:3}
+.pdf-bigline{font-family:"Sora",sans-serif;font-weight:800;font-size:clamp(1.18rem,3.4vw,1.5rem);line-height:1.4;
+  color:#fff;max-width:640px;margin:14px auto 4px;text-shadow:0 3px 0 rgba(0,0,0,.45)}
+.pdf-bigline b{color:#ffe259}
+.pdf-chips{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:14px 0 4px}
+.pdf-chip{background:rgba(255,255,255,.10);color:#ffe9a8;font-weight:900;font-size:.94rem;padding:8px 16px;
+  border-radius:999px;border:2px solid rgba(255,215,94,.75);box-shadow:0 5px 0 rgba(0,0,0,.35)}
+.pdf-anim{opacity:0}
+.nv-flip.flipped .pdf-anim{animation:pdfIn .62s cubic-bezier(.22,1.25,.36,1) both;animation-delay:var(--d,0s)}
+@media (max-width:640px){
+  .nv-back{padding:20px 14px 17px}
+  .pdf-card{flex:1 1 140px;padding:14px 12px 12px}
+  .pdf-vs{width:42px;height:42px}
+  .pdf-tile{width:92px}
+  .pdf-steps{grid-template-columns:1fr 1fr}
+  .pdf-steps.three{grid-template-columns:1fr}
+  .pdf-icon{width:62px;height:62px}.pdf-icon svg{width:36px;height:36px}
+}
+@media (prefers-reduced-motion:reduce){
+  .pdf-anim{opacity:1}
+  .nv-flip.flipped .pdf-anim,.nv-flip.flipped .pdf-icon,.nv-flip.flipped .pdf-vs,.nv-flip.flipped .pdf-arrow,
+  .nv-flip.flipped .pdf-num,.nv-flip.flipped .pdf-bars i,.nv-flip.flipped .pdf-hbar .fill,
+  .nv-flip.flipped .pdf-line-svg path,.nv-flip.flipped .pdf-spark,.nv-flip.flipped .nv-back::after{animation:none}
+}
 </style>
 </head>
 <body>
@@ -1761,6 +1906,156 @@ if (clearBtn) {
   });
 }
 
+/* ---------- DUSRA PANNA : purane PDF notes wala view (har lesson ka apna scene) ---------- */
+var PIC = {
+  crate: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8l9-4 9 4v8l-9 4-9-4z"/><path d="M3 8l9 4 9-4M12 12v8"/></svg>',
+  cloche: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 17a8 8 0 0 1 16 0"/><path d="M2.5 20h19"/><circle cx="12" cy="7" r="1.6"/></svg>',
+  bolt: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg>',
+  moon: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>',
+  trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>',
+  broom: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3l-6.5 8.5"/><path d="M8.5 11.5L4 15l-1 6 6-1 3.5-4.5z"/><path d="M6 14l4 4"/></svg>',
+  dash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>',
+  flag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h13l-3 4 3 4H5"/></svg>'
+};
+function pdfCard(cls, delay, inner) {
+  return '<div class="pdf-card ' + cls + ' pdf-anim" style="--d:' + delay + 's">' + inner + '</div>';
+}
+var BACK_PAGES = {
+  learn1: [
+    { t: 'Record = <span class="w">Data</span>',
+      scene: '<div class="pdf-stage">' +
+        pdfCard('', .15, '<div class="pdf-icon">' + ICON.voice + '</div><small>Boli Hui Baat</small><b>&ldquo;Udhaar likh lena&hellip;&rdquo;</b><p>Hawa me ud jati hai</p>') +
+        '<span class="pdf-arrow pdf-anim" style="--d:.35s">&rarr;</span>' +
+        pdfCard('green', .5, '<div class="pdf-icon green">' + ICON.bill + '</div><small>Udhar Khata</small><div class="pdf-num sm" data-count-to="120" data-prefix="&#8377;">&#8377;120</div><p>Suresh — 2 kg aata, <b>likh liya</b></p>') +
+        '</div>',
+      line: 'Jo <b>likh liya</b>, wahi reh gaya — wahi <b>Data</b> hai.',
+      chips: ['Record', 'Khata', 'Data'] },
+    { t: 'Data ke <span class="w">5 Roop</span>',
+      scene: '<div class="pdf-tiles">' +
+        '<div class="pdf-tile pdf-anim" style="--d:.15s"><span class="pdf-sym">123</span><b>Number</b></div>' +
+        '<div class="pdf-tile pdf-anim" style="--d:.3s"><span class="pdf-sym">Aa</span><b>Text</b></div>' +
+        '<div class="pdf-tile pdf-anim" style="--d:.45s">' + ICON.photo + '<b>Photo</b></div>' +
+        '<div class="pdf-tile pdf-anim" style="--d:.6s">' + ICON.voice + '<b>Awaaz</b></div>' +
+        '<div class="pdf-tile pdf-anim" style="--d:.75s">' + ICON.video + '<b>Video</b></div></div>' +
+        '<div class="pdf-num pdf-anim" style="--d:.9s" data-count-to="5">5</div>',
+      line: 'Jo bhi <b>record</b> ho sakta hai, inhi <b>5 roopo</b> me hota hai.',
+      chips: ['Number', 'Photo', 'Awaaz', 'Video'] },
+    { t: 'Table vs <span class="w">Photo ka Dhair</span>',
+      scene: '<div class="pdf-stage">' +
+        pdfCard('green', .15, '<small>&#10004; Structured</small><div class="pdf-row"><span>Aata 5kg</span><b>12</b></div><div class="pdf-row"><span>Doodh 1L</span><b>30</b></div><div class="pdf-row"><span>Tel 1L</span><b>8</b></div><p>Saaf table — seedha gin sakte ho</p>') +
+        '<span class="pdf-vs pdf-anim" style="--d:.4s">VS</span>' +
+        pdfCard('', .55, '<small>Unstructured</small><div class="pdf-pile"><i></i><i></i><i></i></div><p>Photo, video, awaaz — pehle <b>samajhna</b> padta hai</p>') +
+        '</div>',
+      line: 'Table me baithe = <b>Structured</b>. Photo-video = <b>Unstructured</b>.',
+      chips: ['Structured', 'Unstructured', 'Table'] },
+    { t: 'Kacha Data &rarr; <span class="w">Samajh</span>',
+      scene: '<div class="pdf-raw pdf-anim" style="--d:.15s"><span>120</span><span>&#8377;60</span><span>199</span><span>45</span><span>&#8377;300</span><span>78</span></div>' +
+        '<div class="pdf-funnel pdf-anim" style="--d:.4s"></div>' +
+        '<div class="pdf-bars"><i style="--h:30px;--d:.55s"></i><i style="--h:52px;--d:.7s"></i><i style="--h:86px;--d:.85s"></i><i style="--h:44px;--d:1s"></i></div>',
+      line: '&ldquo;Sabse zyada bikri <b>June</b> me hui&rdquo; — ye <b>Information</b> hai, faisla isi par hota hai.',
+      chips: ['Data', 'Information', 'Faisla'] }
+  ],
+  learn2: [
+    { t: 'Data ke <span class="w">3 Darwaze</span>',
+      scene: '<div class="pdf-tiles">' +
+        '<div class="pdf-tile pdf-anim" style="--d:.15s">' + ICON.bill + '<b>Transaction</b><small>bill &bull; UPI &bull; order</small></div>' +
+        '<div class="pdf-tile pdf-anim" style="--d:.35s">' + ICON.heart + '<b>Behaviour</b><small>like &bull; click &bull; search</small></div>' +
+        '<div class="pdf-tile pdf-anim" style="--d:.55s">' + ICON.cam + '<b>Machine</b><small>CCTV &bull; GPS &bull; scanner</small></div></div>' +
+        '<div class="pdf-num pdf-anim" style="--d:.75s" data-count-to="3">3</div>',
+      line: 'Data teen darwazon se aata hai — <b>Transaction, Behaviour, Machine</b>.',
+      chips: ['Transaction', 'Behaviour', 'Machine'] },
+    { t: 'Photo ke Peeche <span class="w">Chhupa Packet</span>',
+      scene: '<div class="pdf-stage">' +
+        pdfCard('', .15, '<div class="pdf-photo">' + ICON.scene + '</div><p>Ek aam si photo&hellip;</p>') +
+        '<span class="pdf-arrow pdf-anim" style="--d:.4s">&rarr;</span>' +
+        pdfCard('green', .55, '<small>Metadata &middot; EXIF</small><div class="pdf-mono"><div class="pdf-row"><span>DATE</span><b>07 DEC, 9:02 AM</b></div><div class="pdf-row"><span>GPS</span><b>20.39&deg; N, 78.13&deg; E</b></div><div class="pdf-row"><span>SIZE</span><b>4.2 MB</b></div></div>') +
+        '</div>',
+      line: '<b>Metadata</b> = data ke baare me data. Kab, kahan, kis phone se — sab record.',
+      chips: ['Metadata', 'EXIF', 'GPS'] },
+    { t: '80 / 20 ka <span class="w">Sach</span>',
+      scene: '<div class="pdf-num pdf-anim" style="--d:.15s" data-count-to="80" data-suffix="%">80%</div>' +
+        '<div class="pdf-hbar pdf-anim" style="--d:.3s"><div class="track"><div class="fill gold" style="--w:80%;--d:.4s"></div></div><p><b>Unstructured</b> — photo, video, awaaz, text</p></div>' +
+        '<div class="pdf-hbar pdf-anim" style="--d:.55s"><div class="track"><div class="fill" style="--w:20%;--d:.65s"></div></div><p><b>20% Structured</b> — saaf table wala data</p></div>',
+      line: 'Duniya ka zyada data <b>Unstructured</b> hai — isiliye <b>AI</b> ki itni demand hai.',
+      chips: ['80% Unstructured', '20% Structured', 'AI'] },
+    { t: 'Data ka <span class="w">Pura Safar</span>',
+      scene: '<div class="pdf-steps">' +
+        '<div class="pdf-step pdf-anim" style="--d:.15s"><span class="n">1</span><b>Ingestion</b><small>system ke andar aaya</small></div>' +
+        '<div class="pdf-step pdf-anim" style="--d:.35s"><span class="n">2</span><b>Storage</b><small>godam / jheel me rakha</small></div>' +
+        '<div class="pdf-step pdf-anim" style="--d:.55s"><span class="n">3</span><b>Cleaning</b><small>ETL — ganda saaf kiya</small></div>' +
+        '<div class="pdf-step pdf-anim" style="--d:.75s"><span class="n">4</span><b>Dashboard</b><small>chart dekh kar faisla</small></div></div>',
+      line: '<b>Ingestion &rarr; Storage &rarr; Cleaning &rarr; Dashboard</b> — yahi Data Pipeline hai.',
+      chips: ['Pipeline', 'ETL', 'Dashboard'] },
+    { t: 'Turant vs <span class="w">Raat ko Ek Saath</span>',
+      scene: '<div class="pdf-stage">' +
+        pdfCard('green', .15, '<div class="pdf-icon green">' + PIC.bolt + '</div><small>Real-time</small><div class="pdf-num sm green" data-count-to="2" data-suffix=" sec">2 sec</div><p>UPI payment — bante hi process</p>') +
+        '<span class="pdf-vs pdf-anim" style="--d:.4s">VS</span>' +
+        pdfCard('', .55, '<div class="pdf-icon">' + PIC.moon + '</div><small>Batch</small><b>Raat ko ek saath</b><p>Lakhon photos jama karke process</p>') +
+        '</div>' +
+        '<div class="pdf-num sm pdf-anim" style="--d:.8s" data-count-to="50" data-suffix=" crore+">50 crore+</div>',
+      line: 'Roz <b>50 crore+</b> UPI payments — har ek <b>Real-time</b> process hota hai.',
+      chips: ['Real-time', 'Batch', 'UPI'] },
+    { t: '2 Usool — <span class="w">GIGO + DPDP</span>',
+      scene: '<div class="pdf-stage">' +
+        pdfCard('red', .15, '<div class="pdf-icon">' + PIC.trash + '</div><small>GIGO</small><b>Garbage In, Garbage Out</b><p>Ganda data andar = <b>ganda faisla</b> bahar</p>') +
+        pdfCard('green', .45, '<div class="pdf-icon green">' + ICON.shield + '</div><small>DPDP Act 2023</small><b>Permission Pehle</b><p>Personal data lene se pehle <b>consent</b> lazmi</p>') +
+        '</div>',
+      line: 'Data ke saath <b>zimmedari</b> aati hai — ye 2 usool hamesha yaad rakho.',
+      chips: ['GIGO', 'DPDP', 'Consent'] }
+  ],
+  learn3: [
+    { t: 'Kaccha Samaan vs <span class="w">Bana Khana</span>',
+      scene: '<div class="pdf-stage">' +
+        pdfCard('', .15, '<div class="pdf-icon">' + PIC.crate + '</div><small>Kaccha Samaan = DATA</small><b>Billing, UPI, Stock</b><p>Sab hai — phir bhi sale gir kyun rahi, pata nahi</p>') +
+        '<span class="pdf-vs pdf-anim" style="--d:.4s">VS</span>' +
+        pdfCard('green', .55, '<div class="pdf-icon green">' + PIC.cloche + '</div><small>Bana Khana = JAWAB</small><b>&ldquo;Sale sirf shaam ko giri hai&rdquo;</b><p>Ye samajh <b>faisla</b> karati hai</p>') +
+        '</div>',
+      line: '<b>Data is not the answer.</b> Kacche ko jawab banane wala = <b>Data Analyst</b>.',
+      chips: ['Data', 'Jawab', 'Analyst'] },
+    { t: 'Sahi Sawaal = <span class="w">Aadha Jawab</span>',
+      scene: '<div class="pdf-stage">' +
+        pdfCard('red', .15, '<small>&#10008; Galat Sawaal</small><b>&ldquo;Sale kitni hai?&rdquo;</b><p>Sirf <b>number</b> milega. Kaam nahi banega.</p>') +
+        '<span class="pdf-vs pdf-anim" style="--d:.4s">?</span>' +
+        pdfCard('green', .55, '<small>&#10004; Business Question</small><b>&ldquo;Sale giri kyun, aur kahan giri?&rdquo;</b><p><b>Jawab aur faisla</b> milega.</p>') +
+        '</div>',
+      line: 'Analyst number se nahi, <b>sawaal</b> se shuru karta hai.',
+      chips: ['Business Question', 'Sawaal Pehle'] },
+    { t: 'Safai hi <span class="w">Sabse Bada Kaam</span>',
+      scene: '<div class="pdf-num pdf-anim" style="--d:.15s" data-count-to="80" data-prefix="60&ndash;" data-suffix="%">60&ndash;80%</div>' +
+        '<div class="pdf-hbar pdf-anim" style="--d:.3s"><div class="track"><div class="fill gold" style="--w:75%;--d:.4s"></div></div><p>Analyst ka itna samay <b>Data Cleaning</b> me jata hai</p></div>' +
+        '<div class="pdf-stage">' +
+        pdfCard('red', .55, '<small>Ganda Data</small><p>Duplicate entry &bull; &#8377;500 ki jagah &#8377;5000 &bull; adhoora record</p>') +
+        pdfCard('green', .75, '<div class="pdf-icon green">' + PIC.broom + '</div><b>Saaf Data</b><p>Sabzi dhona khane ka <b>pehla kadam</b> hai</p>') +
+        '</div>',
+      line: '<b>Clean data, clear answer.</b> Ganda data, ganda faisla.',
+      chips: ['Data Cleaning', '60&ndash;80%', 'GIGO'] },
+    { t: 'Pattern Dhoondho, <span class="w">Sach Milega</span>',
+      scene: '<svg class="pdf-line-svg pdf-anim" style="--d:.15s" viewBox="0 0 460 110" aria-hidden="true"><path d="M15 92 L95 70 L165 80 L245 42 L325 54 L445 14"/><circle cx="245" cy="42" r="8"/><circle cx="445" cy="14" r="8"/></svg>' +
+        '<div class="pdf-tiles">' +
+        '<div class="pdf-tile pdf-anim" style="--d:.4s"><span class="pdf-sym">&#8599;</span><b>Trend</b><small>samay ke saath kya badla</small></div>' +
+        '<div class="pdf-tile pdf-anim" style="--d:.6s"><span class="pdf-sym">=</span><b>Tulna</b><small>is mahine vs pichla</small></div>' +
+        '<div class="pdf-tile pdf-anim" style="--d:.8s"><span class="pdf-sym">%</span><b>Hissa</b><small>kis ka kitna yogdaan</small></div></div>',
+      line: '<b>Find the pattern, find the truth</b> — 3 nazar: Trend, Tulna, Hissa.',
+      chips: ['Trend', 'Tulna', 'Hissa'] },
+    { t: 'Ek Nazar me <span class="w">Poori Kahani</span>',
+      scene: '<div class="pdf-stage">' +
+        pdfCard('green', .15, '<small>Kul Revenue</small><div class="pdf-num sm green" data-count-to="5.24" data-decimals="2" data-prefix="&#8377;" data-suffix=" Cr">&#8377;5.24 Cr</div><p>Ek nazar me saaf</p>') +
+        pdfCard('red', .4, '<small>Shaam ki Sale</small><div class="pdf-num sm" data-count-to="30" data-prefix="-" data-suffix="%">-30%</div><p>Dhyaan <b>yahan</b> do</p>') +
+        '</div>' +
+        '<div class="pdf-bars"><i style="--h:26px;--d:.55s"></i><i style="--h:42px;--d:.68s"></i><i style="--h:62px;--d:.81s"></i><i style="--h:88px;--d:.94s"></i><i style="--h:50px;--d:1.07s"></i><i style="--h:72px;--d:1.2s"></i></div>',
+      line: '<b>Show the story, not just the numbers</b> — kahani dikhao, sirf number nahi.',
+      chips: ['Dashboard', 'Chart', 'Kahani'] },
+    { t: 'Number &rarr; Insight &rarr; <span class="w">Faisla</span>',
+      scene: '<div class="pdf-steps three">' +
+        '<div class="pdf-step pdf-anim" style="--d:.15s"><span class="n">1</span><b>Number</b><small>&ldquo;Shaam ki sale 30% giri&rdquo; — sirf khabar</small></div>' +
+        '<div class="pdf-step pdf-anim" style="--d:.4s"><span class="n">2</span><b>Insight</b><small>&ldquo;Paas wali dukaan offer deti hai&rdquo; — wajah</small></div>' +
+        '<div class="pdf-step pdf-anim" style="--d:.65s"><span class="n">3</span><b>Salah = Faisla</b><small>&ldquo;Shaam ko apna offer chalao&rdquo;</small></div></div>' +
+        '<div class="pdf-raw pdf-anim" style="--d:.9s"><span>Excel</span><span>SQL</span><span>Power BI</span><span>Python</span><span>GenAI</span></div>',
+      line: '<b>Numbers inform. Insights decide.</b> Analyst number nahi, <b>faisla</b> deta hai.',
+      chips: ['Number', 'Insight', 'Faisla'] }
+  ]
+};
+
 /* ---------- LEARN MODE ENGINE ---------- */
 function initCourse(containerId) {
   var box = document.getElementById(containerId);
@@ -1793,29 +2088,24 @@ function initCourse(containerId) {
         (di === idx ? ' aria-current="true"' : '') +
         ' aria-label="Go to Lesson ' + (di + 1) + '" title="Lesson ' + (di + 1) + '">' + (di + 1) + '</button>';
     });
-    /* Notes ka dusra view (panna palatne par) — key words body ke bold hisso se */
-    var keyTerms = [];
-    var termRe = /<b>(.*?)<\/b>/g, termM;
-    while ((termM = termRe.exec(L.body)) !== null && keyTerms.length < 5) {
-      var termTxt = termM[1].replace(/<[^>]*>/g, "").replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
-      if (termTxt && termTxt.length <= 42 && keyTerms.indexOf(termTxt) === -1) keyTerms.push(termTxt);
-    }
-    if (!keyTerms.length) keyTerms = [L.title];
-    var chipsHtml = keyTerms.map(function (t) { return '<span class="nv-back-chip">' + esc(t) + '</span>'; }).join("");
+    /* Dusra panna — purane PDF notes wala dark gold animated view, har lesson ka apna scene */
+    var BP = (BACK_PAGES[containerId] || [])[idx] || { t: esc(L.title), scene: "", line: "", chips: [] };
+    var chipsHtml = BP.chips.map(function (t, ci) {
+      return '<span class="pdf-chip pdf-anim" style="--d:' + (1.05 + ci * 0.14).toFixed(2) + 's">' + t + '</span>';
+    }).join("");
     var backHtml = '<div class="nv-face nv-back" aria-hidden="true">' +
-      '<span class="nv-back-kicker">Dusri Nazar &middot; Ek Line Me Yaad Rakho</span>' +
-      '<div class="nv-back-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></div>' +
-      '<div class="nv-back-num" data-count-to="' + (idx + 1) + '">0</div>' +
-      '<h6>' + esc(L.title) + '</h6>' +
-      '<p class="nv-back-line">Lesson <b>' + (idx + 1) + ' / ' + lessons.length + '</b> ke sabse bade shabd — yahi is note ki jaan hain:</p>' +
-      '<div class="nv-back-chips">' + chipsHtml + '</div>' +
-      '<p class="nv-back-think">Soch kar dekho: <b>' + esc(L.write.replace(/^Apne shabdon me likho:\s*/i, "")) + '</b></p>' +
+      '<span class="pdf-spark s1" aria-hidden="true">&#10022;</span><span class="pdf-spark s2" aria-hidden="true">&#10022;</span><span class="pdf-spark s3" aria-hidden="true">&#10022;</span>' +
+      '<span class="pdf-kicker pdf-anim" style="--d:0s">Dusra Panna &middot; Lesson ' + (idx + 1) + ' / ' + lessons.length + '</span>' +
+      '<h6 class="pdf-title pdf-anim" style="--d:.08s">' + BP.t + '</h6>' +
+      BP.scene +
+      '<p class="pdf-bigline pdf-anim" style="--d:.95s">' + BP.line + '</p>' +
+      '<div class="pdf-chips">' + chipsHtml + '</div>' +
       '</div>';
     var html = '<div class="lesson-box">' +
       '<p class="lesson-tag">Lesson ' + (idx + 1) + ' &middot; Notes Page</p>' +
       '<div class="nv-flip" data-nv-flip role="button" tabindex="0" aria-pressed="false" aria-label="Notes page dabao, panna paltega aur dusra view dikhega">' +
       '<div class="nv-flip-inner"><div class="nv-face nv-front">' + L.visual + '</div>' + backHtml + '</div></div>' +
-      '<p class="nv-flip-hint"><span>&#8635; Notes dabao — panna paltega, dusra view dikhega</span></p>' +
+      '<p class="nv-flip-hint"><span>&#8635; Notes dabao — panna paltega, dusra panna animated dikhega</span></p>' +
       '<h5>' + L.title + '</h5>' +
       '<p class="lesson-body">' + L.body + '</p>' +
       '<p class="q-label">Check Question</p>' +
@@ -1866,18 +2156,27 @@ function initCourse(containerId) {
         var back = flipEl.querySelector(".nv-back");
         if (back) back.setAttribute("aria-hidden", nowFlipped ? "false" : "true");
         if (nowFlipped) {
-          var numEl = flipEl.querySelector("[data-count-to]");
-          if (numEl) {
-            var target = parseInt(numEl.getAttribute("data-count-to"), 10) || 0;
+          /* Bade number gin-te hue badhein — sikhate waqt nazar wahi tike */
+          var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          flipEl.querySelectorAll("[data-count-to]").forEach(function (numEl) {
+            var target = parseFloat(numEl.getAttribute("data-count-to")) || 0;
+            var decimals = parseInt(numEl.getAttribute("data-decimals") || "0", 10);
+            var prefix = numEl.getAttribute("data-prefix") || "";
+            var suffix = numEl.getAttribute("data-suffix") || "";
+            var fmt = function (v) { return prefix + v.toFixed(decimals) + suffix; };
+            if (reduceMotion) { numEl.textContent = fmt(target); return; }
             var start = null;
             var stepCount = function (ts) {
               if (!start) start = ts;
-              var pr = Math.min((ts - start) / 650, 1);
-              numEl.textContent = Math.round(target * pr);
+              var pr = Math.min((ts - start) / 1050, 1);
+              var eased = 1 - Math.pow(1 - pr, 3);
+              numEl.textContent = fmt(target * eased);
               if (pr < 1 && flipEl.classList.contains("flipped")) requestAnimationFrame(stepCount);
+              else numEl.textContent = fmt(target);
             };
+            numEl.textContent = fmt(0);
             requestAnimationFrame(stepCount);
-          }
+          });
         }
       };
       flipEl.addEventListener("click", doFlip);
