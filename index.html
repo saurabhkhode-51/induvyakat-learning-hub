@@ -494,6 +494,243 @@ body.learn-locked{overflow:hidden}
 .result .score-ring{border:6px solid #ffb700;color:#000;background:radial-gradient(circle,#fff8d6,#ffe259);animation:ringGlow 1.6s ease-in-out infinite}
 .result .best-line{color:#0d7a35}
 
+
+/* ---------- NOTES PAGE : FREE FIRE 3D GAME STYLE ---------- */
+@keyframes glossSweep{0%{transform:translateX(-160%) skewX(-18deg)}55%,100%{transform:translateX(320%) skewX(-18deg)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.lesson-box{perspective:1100px}
+.lesson-box h5{font-size:clamp(1.5rem,4.5vw,2rem);letter-spacing:.01em;
+  text-shadow:0 2px 0 #ffd75e,0 4px 0 rgba(255,122,26,.45),0 7px 14px rgba(0,0,0,.18)}
+.lesson-tag{font-size:.92rem;padding:9px 20px;border:2px solid #083d1e;
+  box-shadow:0 5px 0 #083d1e,0 12px 22px rgba(13,122,53,.45)}
+.nv{position:relative;overflow:hidden;border-radius:22px;padding:22px 20px 20px;
+  box-shadow:0 9px 0 #b45309,0 26px 44px rgba(120,53,15,.28),inset 0 2px 0 rgba(255,255,255,.9)}
+.nv::after{content:"";position:absolute;top:0;bottom:0;left:0;width:32%;pointer-events:none;z-index:3;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);
+  animation:glossSweep 3.4s ease-in-out infinite}
+.nv-cap{position:relative;z-index:1;margin-top:16px;background:linear-gradient(180deg,#fff3c4,#ffd75e);
+  border:2.5px solid #b45309;border-radius:14px;padding:11px 15px;color:#000;font-size:1.02rem;font-weight:750;
+  box-shadow:0 5px 0 #b45309,0 10px 20px rgba(255,183,0,.35)}
+.nv-panel,.nv-tile,.nv-src-card,.nv-stage{--edge:#0d7a35;position:relative;overflow:hidden;
+  border:3px solid var(--edge);border-radius:18px;background:linear-gradient(180deg,#ffffff 0%,#f2fff5 100%);
+  box-shadow:0 7px 0 var(--edge),0 16px 28px rgba(0,0,0,.16),inset 0 2px 0 rgba(255,255,255,.95);
+  transition:transform .2s ease,box-shadow .2s ease}
+.nv-split .nv-panel:nth-child(2),.nv-tiles .nv-tile:nth-child(2),.nv-src .nv-src-card:nth-child(2),.nv-stages .nv-stage:nth-child(2){--edge:#d97706;background:linear-gradient(180deg,#ffffff,#fff7e0)}
+.nv-tiles .nv-tile:nth-child(3),.nv-src .nv-src-card:nth-child(3),.nv-stages .nv-stage:nth-child(3){--edge:#0284c7;background:linear-gradient(180deg,#ffffff,#eaf7ff)}
+.nv-tiles .nv-tile:nth-child(4),.nv-stages .nv-stage:nth-child(4){--edge:#b45309;background:linear-gradient(180deg,#ffffff,#fff3c4)}
+.nv-tiles .nv-tile:nth-child(5){--edge:#dc2626;background:linear-gradient(180deg,#ffffff,#fff1f0)}
+.nv-panel:hover,.nv-tile:hover,.nv-src-card:hover,.nv-stage:hover{
+  transform:perspective(720px) rotateX(4deg) rotateY(-4deg) translateY(-6px) scale(1.02);
+  box-shadow:0 13px 0 var(--edge),0 26px 38px rgba(0,0,0,.22),inset 0 2px 0 rgba(255,255,255,.95)}
+.nv-panel{padding:18px 16px 16px}
+.nv-panel-t{font-family:"Sora",sans-serif;font-size:1.08rem;font-weight:800;color:#000;padding-right:34px;
+  text-shadow:0 2px 0 #ffe259;margin-bottom:12px}
+.nv-panel p{font-size:1rem;font-weight:600}
+.nv-trow{font-size:.98rem;font-weight:750;padding:8px 2px;color:#000}
+.nv-trow b{font-size:1rem}
+.nv-tile{padding:18px 6px 15px;font-family:"Sora",sans-serif;font-size:1rem;color:#000}
+.nv-ic{font-size:1.9rem;font-weight:900;min-height:52px;margin-bottom:8px;
+  text-shadow:0 3px 0 rgba(255,183,0,.65),0 6px 10px rgba(0,0,0,.18)}
+.nv-ic svg{width:46px;height:46px;filter:drop-shadow(0 4px 0 rgba(0,0,0,.18))}
+.nv-src-card{padding:20px 10px 16px}
+.nv-src-card svg{width:56px;height:56px;padding:10px;border-radius:18px;color:#fff;background:linear-gradient(160deg,#22c55e,#0d7a35);
+  box-shadow:0 6px 0 #083d1e,0 12px 20px rgba(13,122,53,.4);animation:floaty 2.6s ease-in-out infinite}
+.nv-src-card:nth-child(2) svg{background:linear-gradient(160deg,#ffb700,#ff7a1a);box-shadow:0 6px 0 #9a3412,0 12px 20px rgba(255,122,26,.4);animation-delay:.25s}
+.nv-src-card:nth-child(3) svg{background:linear-gradient(160deg,#38bdf8,#0284c7);box-shadow:0 6px 0 #075985,0 12px 20px rgba(14,165,233,.4);animation-delay:.5s}
+.nv-src-card b{font-family:"Sora",sans-serif;font-size:1.12rem;margin-top:10px;color:#000}
+.nv-src-card small{font-size:.9rem;color:#111}
+.nv-src-card .nv-sym{display:grid;place-items:center;width:64px;height:64px;margin:0 auto;border-radius:20px;
+  font-size:2.3rem;color:#fff;background:linear-gradient(160deg,#ffb700,#ff7a1a);
+  box-shadow:0 6px 0 #9a3412,0 12px 20px rgba(255,122,26,.4);text-shadow:0 3px 0 rgba(0,0,0,.25);animation:floaty 2.6s ease-in-out infinite}
+.nv-src-card:nth-child(2) .nv-sym{background:linear-gradient(160deg,#38bdf8,#0284c7);box-shadow:0 6px 0 #075985,0 12px 20px rgba(14,165,233,.4)}
+.nv-src-card:nth-child(3) .nv-sym{background:linear-gradient(160deg,#22c55e,#0d7a35);box-shadow:0 6px 0 #083d1e,0 12px 20px rgba(13,122,53,.4)}
+.nv-stage{padding:16px 14px}
+.nv-stage b{font-family:"Sora",sans-serif;font-size:1.02rem;color:#000;padding-right:30px}
+.nv-stage small{font-size:.9rem;color:#111;line-height:1.45}
+.g3d-badge{position:absolute;top:8px;right:8px;z-index:2;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;
+  color:#fff;background:linear-gradient(160deg,#ffb700,#ff7a1a);border:2px solid rgba(255,255,255,.85);
+  box-shadow:0 4px 0 #9a3412,0 8px 14px rgba(0,0,0,.22);pointer-events:none}
+.g3d-badge svg{width:17px;height:17px;padding:0;background:none;box-shadow:none;animation:none}
+.nv-big{font-size:2rem;text-shadow:0 3px 0 #ffd75e,0 6px 12px rgba(0,0,0,.18)}
+.nv-qbig{font-size:1.22rem;text-shadow:0 2px 0 #ffe9a8}
+.nv-bar{height:42px;font-size:1.2rem;border:2.5px solid rgba(0,0,0,.22);border-radius:12px;
+  box-shadow:0 6px 0 rgba(0,0,0,.28),0 12px 20px rgba(0,0,0,.18);text-shadow:0 2px 0 rgba(0,0,0,.3)}
+.nv-bar-label{font-size:.95rem;color:#000}
+.nv-dirty{font-size:.96rem;color:#7f1d1d;background:linear-gradient(180deg,#fff1f0,#fecaca);border:2.5px solid #dc2626;
+  border-radius:12px;padding:10px 12px;box-shadow:0 5px 0 #991b1b}
+.nv-good-decision,.nv-decision{border-radius:12px;box-shadow:0 5px 0 rgba(0,0,0,.25);font-size:1rem}
+.nv-bubble{border:3px solid #0d7a35;border-radius:18px 18px 18px 5px;font-size:1.12rem;color:#000;
+  box-shadow:0 7px 0 #0d7a35,0 16px 28px rgba(13,122,53,.25)}
+.nv-page{border:3px solid #65a30d;border-radius:14px;box-shadow:0 7px 0 #3f6212,0 16px 28px rgba(63,98,18,.22);padding:16px}
+.nv-page-title{font-size:1.02rem;color:#000}
+.nv-line{font-size:1rem;color:#000}
+.nv-raw span{font-family:"Sora",sans-serif;font-size:1.05rem;padding:9px 16px;border:2.5px solid #b45309;color:#000;
+  box-shadow:0 5px 0 #b45309,0 10px 16px rgba(255,183,0,.3)}
+.nv-funnel-shape{width:150px;height:52px;filter:drop-shadow(0 7px 0 rgba(154,52,18,.55))}
+.nv-bars i{border-radius:6px 6px 0 0;box-shadow:inset -5px 0 0 rgba(0,0,0,.18),0 4px 8px rgba(0,0,0,.2)}
+.nv-out{font-size:1.02rem;color:#000}
+.nv-photo-card{border-width:3px;box-shadow:0 8px 0 rgba(0,0,0,.18),0 16px 26px rgba(0,0,0,.25)}
+.nv-exif-panel{border:3px solid #ffb700;box-shadow:0 7px 0 #b45309,0 16px 28px rgba(0,0,0,.3);font-size:.92rem}
+.nv-dash{border:3px solid #ffd75e;border-radius:18px;box-shadow:0 8px 0 #083d1e,0 20px 36px rgba(8,61,30,.45)}
+.nv-dash-num{font-size:2.15rem;text-shadow:0 3px 0 #b45309,0 6px 12px rgba(0,0,0,.35)}
+.nv-shield svg{width:58px;height:58px;padding:10px;border-radius:18px;color:#fff;background:linear-gradient(160deg,#22c55e,#0d7a35);
+  box-shadow:0 6px 0 #083d1e}
+.nv-arrow{font-size:1.6rem;text-shadow:0 3px 0 rgba(255,183,0,.6)}
+
+/* ---------- LESSON NAVIGATION : PREV / DOTS / NEXT (game 3D) ---------- */
+.lesson-nav{position:sticky;bottom:10px;z-index:6;margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:12px;
+  background:rgba(8,61,30,.94);border:2.5px solid #ffd75e;border-radius:20px;padding:12px;
+  box-shadow:0 8px 0 rgba(0,0,0,.35),0 20px 36px rgba(8,61,30,.45)}
+.btn-lesson-nav{flex:1 1 150px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:58px;
+  padding:13px 16px;border:none;border-radius:16px;cursor:pointer;font-family:inherit;font-weight:900;font-size:1.02rem;
+  transition:transform .15s ease,box-shadow .15s ease}
+.btn-lesson-nav svg{width:20px;height:20px;flex:none}
+.btn-prev-lesson{color:#1a1000;background:linear-gradient(180deg,#ffe259,#ffb700 60%,#ff7a1a);
+  box-shadow:0 6px 0 #9a3412,0 12px 22px rgba(255,140,0,.4)}
+.btn-next-lesson{color:#fff;background:linear-gradient(180deg,#22d366,#0d9a45 60%,#0d7a35);
+  box-shadow:0 6px 0 #083d1e,0 12px 22px rgba(13,122,53,.45);text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.btn-lesson-nav:hover:not(:disabled){transform:translateY(-3px)}
+.btn-lesson-nav:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.btn-lesson-nav:disabled{color:#e5e7eb;background:linear-gradient(180deg,#9ca3af,#6b7280);box-shadow:0 4px 0 #374151;cursor:not-allowed;opacity:.75}
+.lesson-dots{flex:2 1 220px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.lesson-dot{position:relative;width:46px;height:46px;min-height:46px;border-radius:50%;border:3px solid #fff;cursor:pointer;
+  font-family:"Sora",sans-serif;font-weight:900;font-size:1rem;color:#000;background:linear-gradient(180deg,#ffffff,#d1fae5);
+  box-shadow:0 5px 0 rgba(0,0,0,.4),0 10px 18px rgba(0,0,0,.3);transition:transform .15s ease}
+.lesson-dot:hover{transform:translateY(-3px) scale(1.08)}
+.lesson-dot.done{background:linear-gradient(180deg,#22d366,#0d7a35);color:#fff}
+.lesson-dot.missed{background:linear-gradient(180deg,#ffb700,#ff7a1a);color:#1a1000}
+.lesson-dot.current{background:linear-gradient(180deg,#ffe259,#ffb700);color:#000;transform:scale(1.18);
+  box-shadow:0 6px 0 #9a3412,0 0 0 4px rgba(255,215,94,.55),0 14px 24px rgba(255,183,0,.5)}
+.lesson-dot.done::after{content:"\\2713";position:absolute;right:-5px;top:-7px;width:19px;height:19px;border-radius:50%;
+  display:grid;place-items:center;background:#fff;color:#0d7a35;font-size:.72rem;font-weight:900;border:2px solid #0d7a35}
+@media (max-width:640px){
+  .nv{padding:16px 13px 15px}
+  .lesson-nav{padding:9px;gap:8px;bottom:8px}
+  .btn-lesson-nav{flex:1 1 42%;font-size:.92rem;padding:10px 6px;min-height:50px}
+  .lesson-dots{flex:1 1 100%;order:3;gap:6px;flex-wrap:nowrap}
+  .lesson-dot{width:40px;height:40px;min-height:40px;flex:none}
+  .nv-src-card svg{width:50px;height:50px}
+}
+@media (prefers-reduced-motion:reduce){
+  .nv::after,.nv-src-card svg,.nv-src-card .nv-sym{animation:none}
+  .nv-panel,.nv-tile,.nv-src-card,.nv-stage,.btn-lesson-nav,.lesson-dot{transition:none}
+  .nv-panel:hover,.nv-tile:hover,.nv-src-card:hover,.nv-stage:hover{transform:none}
+}
+
+
+/* ---------- OUTER PAGE : INDUSTRY PREMIUM VIBE ---------- */
+@keyframes heroShine{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+body{background:linear-gradient(180deg,#eafbee 0%,#f7fff8 420px,#fffdf2 100%)}
+.topbar{background:linear-gradient(90deg,#052e16,#0d4d26 55%,#052e16);border-bottom:3px solid #ffb700;
+  box-shadow:0 8px 24px rgba(5,46,22,.35)}
+.hero{background:
+  radial-gradient(720px 320px at 88% -60px,rgba(255,183,0,.38),transparent 65%),
+  radial-gradient(640px 300px at 4% 30%,rgba(34,197,94,.35),transparent 65%),
+  linear-gradient(160deg,#052e16 0%,#0a3d20 52%,#14532d 100%);
+  border-bottom:4px solid #ffb700}
+.hero-wrap{padding-top:26px;padding-bottom:34px}
+.hero-img{border:3px solid #ffd75e;border-radius:24px;
+  box-shadow:0 10px 0 rgba(0,0,0,.35),0 30px 60px rgba(0,0,0,.45)}
+.kicker{background:linear-gradient(90deg,#ffe259,#ffb700);border:2px solid #fff3c4;color:#1a1000;
+  box-shadow:0 5px 0 #9a3412,0 12px 24px rgba(255,183,0,.4)}
+.kicker .dot{background:#0d7a35;box-shadow:0 0 0 4px rgba(13,122,53,.25)}
+h1{color:#fff;font-size:clamp(2.3rem,6.8vw,4rem);text-shadow:0 3px 0 rgba(0,0,0,.35),0 10px 28px rgba(0,0,0,.4)}
+h1 .gold{background:linear-gradient(90deg,#ffe259,#ffb700,#ff7a1a,#ffe259);background-size:220% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:heroShine 5s ease infinite}
+.tagline{color:#ffd75e;font-size:clamp(1.2rem,3.4vw,1.6rem);text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.founder{color:#d1fae5;font-size:1.02rem}
+.founder b{color:#fff}
+.hindi{color:#ecfdf5;font-size:1.08rem;font-weight:550;max-width:760px}
+.hindi b{color:#ffe259}
+.hero-feats{gap:10px}
+.feat{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,215,94,.55);color:#fff;
+  padding:9px 15px;border-radius:999px;backdrop-filter:blur(4px)}
+.feat .tick{color:#4ade80}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0 4px;max-width:860px}
+.hero-stat{position:relative;overflow:hidden;background:linear-gradient(180deg,#ffffff,#fff7d6);
+  border:2.5px solid #ffd75e;border-radius:18px;padding:16px 12px 13px;text-align:center;
+  box-shadow:0 7px 0 #b45309,0 18px 32px rgba(0,0,0,.35)}
+.hero-stat b{display:block;font-family:"Sora",sans-serif;font-size:clamp(1.7rem,4.5vw,2.4rem);line-height:1;color:#000;
+  text-shadow:0 3px 0 #ffd75e}
+.hero-stat span{display:block;margin-top:6px;font-size:.82rem;font-weight:800;letter-spacing:.04em;color:#14532d;text-transform:uppercase}
+.hero-record{margin-top:22px}
+.hero-record .btn-record{background:linear-gradient(180deg,#ffe259,#ffb700 60%,#ff7a1a);color:#1a1000;
+  border-radius:16px;padding:15px 24px;font-size:1rem;box-shadow:0 6px 0 #9a3412,0 16px 30px rgba(255,140,0,.45)}
+.hero-record .btn-record:hover{background:linear-gradient(180deg,#fff3c4,#ffc61a 60%,#ff8a2a);transform:translateY(-2px)}
+
+.plnav-label{color:#000;font-size:.88rem}
+.sec-head h2{color:#000;position:relative;padding-bottom:10px}
+.sec-head h2::after{content:"";position:absolute;left:0;bottom:0;width:92px;height:6px;border-radius:999px;
+  background:linear-gradient(90deg,#17c45a,#ffb700,#ff7a1a)}
+.sec-head p{color:#222;font-weight:600}
+.how-step{border:2.5px solid #17c45a;border-radius:20px;box-shadow:0 7px 0 #0d7a35,0 18px 32px rgba(13,122,53,.18)}
+.how-step:nth-child(2){border-color:#ffb700;box-shadow:0 7px 0 #b45309,0 18px 32px rgba(255,183,0,.25)}
+.how-step:nth-child(3){border-color:#ff7a1a;box-shadow:0 7px 0 #9a3412,0 18px 32px rgba(255,122,26,.22)}
+.how-step .num{width:38px;height:38px;border-radius:12px;font-size:1.1rem;background:linear-gradient(160deg,#22c55e,#0d7a35);
+  box-shadow:0 5px 0 #083d1e}
+.how-step:nth-child(2) .num{background:linear-gradient(160deg,#ffb700,#ff7a1a);box-shadow:0 5px 0 #9a3412}
+.how-step h3{color:#000;font-size:1.08rem}
+.how-step p{color:#222;font-weight:550}
+
+.room-img{border:2.5px solid #14532d;border-bottom:none;border-radius:22px 22px 0 0}
+.playlist-head{background:linear-gradient(120deg,#052e16,#0d4d26 60%,#14532d);border:2.5px solid #14532d;border-bottom:3px solid #ffb700}
+.playlist-kicker{color:#ffd75e}
+.playlist-head h2{color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.playlist-desc{color:#d1fae5}
+.playlist-progress-bar{background:rgba(255,255,255,.22);height:10px}
+.playlist-progress-bar i{background:linear-gradient(90deg,#22d366,#ffb700)}
+.playlist-progress-text{color:#ffe259}
+.playlist-link{background:linear-gradient(180deg,#ffe259,#ffb700);color:#1a1000;box-shadow:0 5px 0 #9a3412}
+.playlist-link:hover{background:linear-gradient(180deg,#fff3c4,#ffc61a)}
+.playlist-body{border:2.5px solid #bfe3cc;background:linear-gradient(180deg,#f2fff5,#fffdf2)}
+.playlist.slim .playlist-head{background:linear-gradient(120deg,#052e16,#0d4d26 60%,#14532d)}
+.playlist.slim .playlist-body{background:#fff}
+
+.vcard{position:relative;border:2.5px solid #14532d;border-radius:24px;
+  box-shadow:0 8px 0 rgba(20,83,45,.85),0 24px 44px rgba(5,46,22,.18);transition:transform .2s ease,box-shadow .2s ease}
+.vcard::before{content:"";position:absolute;top:0;left:0;right:0;height:8px;z-index:1;
+  background:linear-gradient(90deg,#17c45a,#a3e635,#ffb700,#ff7a1a,#17c45a);background-size:220% 100%;animation:heroShine 6s ease infinite}
+.vcard:hover{transform:translateY(-4px);box-shadow:0 12px 0 rgba(20,83,45,.85),0 32px 54px rgba(5,46,22,.24)}
+.vcard-top{padding-top:28px}
+.vnum{background:linear-gradient(180deg,#ffe259,#ffb700);color:#1a1000;box-shadow:0 4px 0 #9a3412;font-size:.86rem;padding:7px 14px}
+.status{box-shadow:0 3px 0 rgba(0,0,0,.14)}
+.series{background:#052e16;color:#ffe259;font-weight:800;font-size:.8rem;padding:6px 12px;border-radius:999px;letter-spacing:.03em}
+.lesson-chip{background:linear-gradient(180deg,#dcfce7,#bbf7d0);color:#052e16;border:2px solid #17c45a;
+  font-weight:900;font-size:.82rem;padding:5px 12px;border-radius:999px;box-shadow:0 3px 0 #0d7a35}
+.vcard h3{color:#000;font-size:clamp(1.4rem,3.8vw,1.85rem)}
+.vcard .desc{color:#1a1a1a;font-size:1.02rem;font-weight:550}
+.vcard .desc b{color:#000}
+.vimg{border:2.5px solid #ffd75e;border-radius:18px;box-shadow:0 7px 0 #b45309,0 18px 32px rgba(0,0,0,.18)}
+.vactions .btn{border-radius:15px;padding:14px 22px;font-size:1rem}
+.btn-watch{box-shadow:0 6px 0 #7f1d1d,0 14px 26px rgba(229,50,45,.35)}
+.btn-learn{background:linear-gradient(180deg,#22d366,#0d9a45 60%,#0d7a35);box-shadow:0 6px 0 #083d1e,0 14px 26px rgba(13,122,53,.4)}
+.btn-learn:hover{background:linear-gradient(180deg,#4ade80,#17c45a 60%,#0d9a45);transform:translateY(-2px)}
+.card-rec{margin:4px 22px 0;padding:10px 14px;background:linear-gradient(90deg,#fff3c4,#dcfce7);
+  border:2px solid #ffb700;border-radius:12px;color:#111;font-size:.92rem;box-shadow:0 4px 0 rgba(180,83,9,.55)}
+.card-rec b{color:#052e16}
+.card-progress{margin:10px 22px 22px;height:14px;background:#052e16;border:2px solid #14532d;border-radius:999px;overflow:hidden;
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.6)}
+.card-progress i{display:block;height:100%;width:0%;border-radius:999px;
+  background:repeating-linear-gradient(45deg,rgba(255,255,255,.3) 0 10px,transparent 10px 20px),linear-gradient(90deg,#17c45a,#a3e635,#ffb700);
+  transition:width .6s ease}
+
+.rec-card,.faq-item{border:2.5px solid #bfe3cc;border-radius:20px;box-shadow:0 6px 0 rgba(20,83,45,.35),0 18px 32px rgba(5,46,22,.12)}
+.rec-head h3,.faq-item h3{color:#000}
+.faq-item p,.rec-meta{color:#222}
+@media (max-width:640px){
+  .hero-stats{grid-template-columns:1fr 1fr;gap:10px}
+  .hero-stat{padding:14px 8px 11px}
+  .feat{flex:1 1 100%}
+  .card-rec{margin:4px 18px 0}
+  .card-progress{margin:10px 18px 20px}
+  .vactions .btn{flex:1 1 100%}
+}
+@media (prefers-reduced-motion:reduce){
+  h1 .gold,.vcard::before{animation:none}
+  .vcard,.card-progress i{transition:none}
+  .vcard:hover{transform:none}
+}
+
 @media (max-width:640px){
   .topbar-in{padding:10px 14px;gap:6px 10px}
   .topbar-brand{width:100%;min-height:36px}
@@ -571,6 +808,12 @@ body.learn-locked{overflow:hidden}
       <li class="feat"><span class="tick" aria-hidden="true">✓</span> Learn Mode — notes inside every lesson</li>
       <li class="feat"><span class="tick" aria-hidden="true">✓</span> Write answers &amp; see your marks</li>
     </ul>
+    <div class="hero-stats" aria-label="Hub numbers">
+      <div class="hero-stat"><b>3</b><span>Videos — Level 0</span></div>
+      <div class="hero-stat"><b>16</b><span>Lessons Total</span></div>
+      <div class="hero-stat"><b>100%</b><span>Free</span></div>
+      <div class="hero-stat"><b>0</b><span>Login Needed</span></div>
+    </div>
     <div class="hero-record">
       <a class="btn btn-record" href="#record">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V4H6.5A2.5 2.5 0 004 6.5z"/><path d="M4 19.5A2.5 2.5 0 006.5 22H20v-5"/></svg>
@@ -619,7 +862,7 @@ body.learn-locked{overflow:hidden}
         <div class="vmeta">
           <span class="vnum">Video 1</span>
           <span class="status live">● LIVE on YouTube</span>
-          <span class="series">DATA • Level 0 — Neenv</span>
+          <span class="series">DATA • Level 0 — Neenv</span><span class="lesson-chip">4 Lessons • 4 XP</span>
         </div>
         <h3>Data Kya Hai? Tum Roz Banate Ho, Par Jaante Nahi!</h3>
         <p class="desc">Data ki neenv (foundation). Ramesh ki kirana dukaan se samjho — <b>data kya hota hai, uske 5 prakar, Structured vs Unstructured, aur Data vs Information</b> ka asli fark.</p>
@@ -635,6 +878,7 @@ body.learn-locked{overflow:hidden}
         </button>
       </div>
       <p class="card-rec" data-card-rec="learn1"></p>
+      <div class="card-progress" aria-hidden="true"><i data-card-progress="learn1"></i></div>
 
       <div class="learn" id="learn1">
         <div class="learn-head">
@@ -663,7 +907,7 @@ body.learn-locked{overflow:hidden}
         <div class="vmeta">
           <span class="vnum">Video 2</span>
           <span class="status live">● LIVE on YouTube</span>
-          <span class="series">DATA • Level 0 — Neenv</span>
+          <span class="series">DATA • Level 0 — Neenv</span><span class="lesson-chip">6 Lessons • 6 XP</span>
         </div>
         <h3>Data Aata Kahan Se Hai? Ek Photo Se Faisle Tak Ka Pura Safar</h3>
         <p class="desc">Ek photo ke peeche chhupa pura industry system — <b>3 Sources, Metadata, 80/20 ka sach, Data Pipeline, Real-time vs Batch, aur 2 usool: GIGO + DPDP.</b> Video ab LIVE hai — pehle dekho, phir Learn Mode me lesson-by-lesson seekho!</p>
@@ -682,6 +926,7 @@ body.learn-locked{overflow:hidden}
         </button>
       </div>
       <p class="card-rec" data-card-rec="learn2"></p>
+      <div class="card-progress" aria-hidden="true"><i data-card-progress="learn2"></i></div>
 
       <div class="learn" id="learn2">
         <div class="learn-head">
@@ -711,7 +956,7 @@ body.learn-locked{overflow:hidden}
           <span class="vnum">Video 3</span>
           <span class="status live">● Learn Mode OPEN</span>
           <span class="status next">○ Video Coming Soon</span>
-          <span class="series">DATA • Level 0 — Neenv</span>
+          <span class="series">DATA • Level 0 — Neenv</span><span class="lesson-chip">6 Lessons • 6 XP</span>
         </div>
         <h3>Data Analyst Karta Kya Hai? Ek Din Ki Asli Kahani</h3>
         <p class="desc">Pipeline chalata kaun hai? Dashboard dekh kar faisla lene wala insaan kaun hota hai? Ramesh ki dukaan ki sale gir rahi hai — <b>analyst ke 5 kadam</b> se jawab nikalo: Sawaal, Safai, Analysis, Dashboard, Insight. <b>Video jald aa raha hai, par Learn Mode abhi khula hai</b> — yahi se seekho, bilkul class ki tarah.</p>
@@ -730,6 +975,7 @@ body.learn-locked{overflow:hidden}
         </button>
       </div>
       <p class="card-rec" data-card-rec="learn3"></p>
+      <div class="card-progress" aria-hidden="true"><i data-card-progress="learn3"></i></div>
 
       <div class="learn" id="learn3">
         <div class="learn-head">
@@ -1187,9 +1433,10 @@ var REC = {};
 try { REC = JSON.parse(localStorage.getItem(REC_KEY) || "{}") || {}; } catch (e) { REC = {}; }
 function saveRec() { try { localStorage.setItem(REC_KEY, JSON.stringify(REC)); } catch (e) {} }
 function courseRec(id) {
-  if (!REC[id]) REC[id] = { marks: {}, best: -1, last: null, done: false, answers: {} };
+  if (!REC[id]) REC[id] = { marks: {}, best: -1, last: null, done: false, answers: {}, chosen: {} };
   if (!REC[id].marks) REC[id].marks = {};
   if (!REC[id].answers) REC[id].answers = {};
+  if (!REC[id].chosen) REC[id].chosen = {};
   return REC[id];
 }
 function runScore(id) { var m = courseRec(id).marks, s = 0; for (var k in m) s += m[k]; return s; }
@@ -1230,6 +1477,8 @@ function renderRecord() {
       else if (r.done) chip.innerHTML = "Your record: <b>Completed</b> — best score <b>" + r.best + " / " + total + "</b>.";
       else chip.innerHTML = "Your record: <b>" + doneCount + " / " + total + " lessons done</b> — wapas aaoge to wahi se aage badhoge.";
     }
+    var prog = document.querySelector('[data-card-progress="' + id + '"]');
+    if (prog) prog.style.width = Math.round(((r.done ? total : doneCount) / total) * 100) + "%";
   });
   if (!any) html = '<p class="rec-empty">Abhi koi record nahi hai. Kisi video ka <b>Learn Mode</b> shuru karo — tumhari progress, marks aur likhe hue jawab yahan banna shuru ho jayenge.</p>' + html;
   body.innerHTML = html;
@@ -1257,6 +1506,7 @@ function initCourse(containerId) {
   var scoreEl = box.querySelector("[data-score]");
   var bestLine = box.querySelector("[data-best-line]");
   var idx = 0, answered = false;
+  var drafts = {};
 
   function render() {
     result.classList.remove("show");
@@ -1267,6 +1517,14 @@ function initCourse(containerId) {
     bar.style.width = Math.round(((idx + (answered ? 1 : 0)) / lessons.length) * 100) + "%";
     label.textContent = "Lesson " + (idx + 1) + " of " + lessons.length + "  •  XP Score: " + score + " / " + lessons.length;
 
+    var dotsHtml = "";
+    lessons.forEach(function (_, di) {
+      var dc = "lesson-dot" + (di === idx ? " current" : "") +
+        (rec.marks[di] === 1 ? " done" : (rec.marks[di] === 0 ? " missed" : ""));
+      dotsHtml += '<button type="button" class="' + dc + '" data-goto="' + di + '"' +
+        (di === idx ? ' aria-current="true"' : '') +
+        ' aria-label="Go to Lesson ' + (di + 1) + '" title="Lesson ' + (di + 1) + '">' + (di + 1) + '</button>';
+    });
     var html = '<div class="lesson-box">' +
       '<p class="lesson-tag">Lesson ' + (idx + 1) + ' &middot; Notes Page</p>' +
       L.visual +
@@ -1286,19 +1544,63 @@ function initCourse(containerId) {
       '<textarea class="write-area" data-write rows="3" placeholder="Yahan apna jawab likho&hellip;"></textarea>' +
       '<div class="write-row"><button type="button" class="btn btn-save" data-save-write>Save my answer</button>' +
       '<span class="write-saved" data-write-saved>&#10003; Saved — added to My Record</span></div></div>' +
-      '<div class="next-row" data-next-row><button type="button" class="btn btn-next" data-next>' +
-      (idx === lessons.length - 1 ? "See My Result &rarr;" : "Next Lesson &rarr;") +
-      '</button></div></div>';
+      '<nav class="lesson-nav" aria-label="Lesson navigation">' +
+      '<button type="button" class="btn-lesson-nav btn-prev-lesson" data-prev' + (idx === 0 ? ' disabled aria-disabled="true"' : '') + '>' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>' +
+      (idx === 0 ? 'Previous Lesson' : 'Lesson ' + idx + ' par wapas') + '</button>' +
+      '<div class="lesson-dots" role="group" aria-label="Jump to lesson">' + dotsHtml + '</div>' +
+      '<button type="button" class="btn-lesson-nav btn-next-lesson" data-next>' +
+      (idx === lessons.length - 1 ? 'See My Result' : 'Next Lesson ' + (idx + 2)) +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>' +
+      '</button></nav></div>';
     stage.innerHTML = html;
+
+    /* 3D game badge har notes point par */
+    var badgeIcons = [
+      '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>',
+      '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg>',
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg>',
+      '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l8 3.5V12c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V5.5z"/></svg>'
+    ];
+    stage.querySelectorAll(".nv-panel,.nv-stage").forEach(function (el, bi) {
+      var b = document.createElement("span");
+      b.className = "g3d-badge"; b.setAttribute("aria-hidden", "true");
+      b.innerHTML = badgeIcons[bi % badgeIcons.length];
+      el.appendChild(b);
+    });
+
+    function scrollLearnTop() {
+      var lp = document.getElementById("learnPage");
+      if (lp && lp.classList.contains("open")) lp.scrollTo({ top: 0, behavior: "smooth" });
+      else box.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    function goToLesson(n) {
+      var a = stage.querySelector("[data-write]");
+      if (a) drafts[idx] = a.value;
+      idx = Math.max(0, Math.min(n, lessons.length - 1));
+      render(); scrollLearnTop();
+    }
+    var prevBtn = stage.querySelector("[data-prev]");
+    if (prevBtn) prevBtn.addEventListener("click", function () { if (idx > 0) goToLesson(idx - 1); });
+    stage.querySelectorAll("[data-goto]").forEach(function (d) {
+      d.addEventListener("click", function () { goToLesson(parseInt(d.getAttribute("data-goto"), 10)); });
+    });
+    stage.querySelector("[data-next]").addEventListener("click", function () {
+      var a = stage.querySelector("[data-write]");
+      if (a) drafts[idx] = a.value;
+      if (idx >= lessons.length - 1) { finish(); scrollLearnTop(); }
+      else goToLesson(idx + 1);
+    });
 
     var area = stage.querySelector("[data-write]");
     var savedNote = stage.querySelector("[data-write-saved]");
-    if (rec.answers[idx]) { area.value = rec.answers[idx]; savedNote.classList.add("show"); }
-    area.addEventListener("input", function () { savedNote.classList.remove("show"); });
+    if (drafts[idx] !== undefined && drafts[idx] !== "") { area.value = drafts[idx]; if (rec.answers[idx] === drafts[idx]) savedNote.classList.add("show"); }
+    else if (rec.answers[idx]) { area.value = rec.answers[idx]; savedNote.classList.add("show"); }
+    area.addEventListener("input", function () { drafts[idx] = area.value; savedNote.classList.remove("show"); });
     stage.querySelector("[data-save-write]").addEventListener("click", function () {
       var v = area.value.replace(/^\s+|\s+$/g, "");
       if (!v) { area.focus(); return; }
-      rec.answers[idx] = v; saveRec(); savedNote.classList.add("show"); renderRecord();
+      rec.answers[idx] = v; drafts[idx] = v; saveRec(); savedNote.classList.add("show"); renderRecord();
     });
 
     var opts = stage.querySelectorAll(".opt");
@@ -1308,6 +1610,11 @@ function initCourse(containerId) {
         b.disabled = true;
         if (parseInt(b.getAttribute("data-opt"), 10) === L.answer) b.classList.add("correct");
       });
+      if (rec.chosen && rec.chosen[idx] !== undefined && rec.chosen[idx] !== L.answer) {
+        opts.forEach(function (b) {
+          if (parseInt(b.getAttribute("data-opt"), 10) === rec.chosen[idx]) b.classList.add("wrong");
+        });
+      }
       if (rec.marks[idx] === 1) {
         fb.className = "feedback show ok";
         fb.innerHTML = "&#10004; Correct! <small>" + L.why + "</small>";
@@ -1315,13 +1622,6 @@ function initCourse(containerId) {
         fb.className = "feedback show no";
         fb.innerHTML = "&#10008; Not this one. <small>" + L.why + "</small>";
       }
-      stage.querySelector("[data-next-row]").classList.add("show");
-      stage.querySelector("[data-next]").addEventListener("click", function () {
-        idx++;
-        if (idx >= lessons.length) { finish(); } else { render(); }
-        var lp = document.getElementById("learnPage");
-        if (lp && lp.classList.contains("open")) lp.scrollTo({ top: 0, behavior: "smooth" });
-      });
     }
     if (answered) markAnsweredUI();
 
@@ -1331,6 +1631,7 @@ function initCourse(containerId) {
         answered = true;
         var chosen = parseInt(btn.getAttribute("data-opt"), 10);
         rec.marks[idx] = (chosen === L.answer) ? 1 : 0;
+        rec.chosen[idx] = chosen;
         saveRec();
         if (chosen !== L.answer) btn.classList.add("wrong");
         bar.style.width = Math.round(((idx + 1) / lessons.length) * 100) + "%";
@@ -1367,7 +1668,7 @@ function initCourse(containerId) {
   if (restartBtn) restartBtn.addEventListener("click", function () { box._start(true); });
 
   box._start = function (fresh) {
-    if (fresh || rec.done) { rec.marks = {}; rec.done = false; saveRec(); idx = 0; }
+    if (fresh || rec.done) { rec.marks = {}; rec.chosen = {}; rec.done = false; saveRec(); idx = 0; }
     else { idx = Math.min(answeredCount(containerId), lessons.length - 1); }
     render();
   };
